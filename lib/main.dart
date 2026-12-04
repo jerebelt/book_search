@@ -1,6 +1,7 @@
-import 'package:book_search/constants.dart';
-import 'package:book_search/screens/home/home_screen.dart';
+import 'package:book_search/util/constants.dart';
+import 'package:book_search/features/books_search/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());

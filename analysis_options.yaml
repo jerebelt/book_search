@@ -15,6 +15,8 @@ analyzer:
     - android/**
     - ios/**
     - macos/**
+  errors: 
+    invalid_annotation: ignore
 
 linter:
   # The lint rules applied to this project can be customized in the
