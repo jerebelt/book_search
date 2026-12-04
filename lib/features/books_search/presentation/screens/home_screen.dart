@@ -1,5 +1,7 @@
+import 'package:book_search/features/books_search/presentation/bloc/search_bloc.dart';
 import 'package:book_search/util/constants.dart';
-import 'package:book_search/views/home/components/body.dart';
+import 'package:book_search/features/books_search/presentation/widget/books_grid.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -7,7 +9,13 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: buildAppBar(), body: Body());
+    return Scaffold(
+      appBar: buildAppBar(),
+      body: BlocProvider(
+        create: (_) => SearchBloc()..add(SearchFetch()),
+        child: BooksGrid(),
+      ),
+    );
   }
 
   AppBar buildAppBar() {

@@ -1,5 +1,5 @@
+import 'package:book_search/features/books_search/domain/entities/book.dart';
 import 'package:book_search/util/constants.dart';
-import 'package:book_search/models/book.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookTitleWithImage extends StatelessWidget {
@@ -28,7 +28,7 @@ class BookTitleWithImage extends StatelessWidget {
                   children: [
                     TextSpan(text: "Price\n"),
                     TextSpan(
-                      text: "\$${book.price}",
+                      text: "",
                       style: Theme.of(context).textTheme.headlineSmall!
                           .copyWith(
                             color: Colors.white,
@@ -41,7 +41,7 @@ class BookTitleWithImage extends StatelessWidget {
               SizedBox(width: kDefaultPadding),
               Expanded(
                 child: Hero(
-                  tag: "${book.id}",
+                  tag: "",
                   child: Image(
                     image: AssetImage('assets/images/book-image.png'),
                     fit: BoxFit.fill,
