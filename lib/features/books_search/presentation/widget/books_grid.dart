@@ -1,12 +1,11 @@
 import 'package:book_search/features/books_search/presentation/bloc/search_bloc.dart';
-import 'package:book_search/util/constants.dart';
+import 'package:book_search/core/util/constants.dart';
 import 'package:book_search/features/book_detail/presentation/screens/details_screen.dart';
 import 'package:book_search/features/books_search/presentation/widget/categories.dart';
 import 'package:book_search/features/books_search/presentation/widget/item_card.dart';
-import 'package:book_search/util/randomizer_color.dart';
+import 'package:book_search/core/util/randomizer_color.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
 class BooksGrid extends StatefulWidget {
   const new({super.key});

@@ -1,8 +1,11 @@
-import 'package:book_search/util/constants.dart';
+import 'package:book_search/core/di/injector.dart';
+import 'package:book_search/core/util/constants.dart';
 import 'package:book_search/features/books_search/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  setupDependencies();
   runApp(const MyApp());
 }
 
