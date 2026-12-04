@@ -1,4 +1,4 @@
-import 'package:book_search/util/constants.dart';
+import 'package:book_search/core/util/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CartCounter extends StatefulWidget {

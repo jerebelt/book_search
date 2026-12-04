@@ -1,5 +1,5 @@
 import 'package:book_search/features/books_search/domain/entities/book.dart';
-import 'package:book_search/util/constants.dart';
+import 'package:book_search/core/util/constants.dart';
 import 'package:book_search/features/book_detail/presentation/widgets/add_to_cart.dart';
 import 'package:book_search/features/book_detail/presentation/widgets/book_title_with_image.dart';
 import 'package:book_search/features/book_detail/presentation/widgets/color_and_size.dart';

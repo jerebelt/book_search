@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
 
-import 'package:book_search/features/books_search/data/remote/open_library_service.dart';
+import 'package:book_search/core/di/injector.dart';
+import 'package:book_search/features/books_search/data/services/open_library_service.dart';
 import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/features/books_search/domain/repositories/book_search_repository.dart';
 import 'package:equatable/equatable.dart';
 
 import 'package:bloc/bloc.dart';
@@ -28,7 +29,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       transformer: throttleDroppable(throttleDuration),
     );
   }
-  final OpenLibraryService _bookService = OpenLibraryService();
+  final BookSearchRepository _bookRepository = getIt<BookSearchRepository>();
 
   @override
   void onChange(Change<SearchState> change) {
@@ -43,8 +44,8 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
 
     try {
       final newPageNumber = state.pageNumber + 1;
-      final books = await _bookService.fetchBooks(
-        page: newPageNumber,
+      final books = await _bookRepository.getBooks(
+        pageNumber: newPageNumber,
         category: state.category,
       );
 
