@@ -1,5 +1,5 @@
-import 'package:book_search/constants.dart';
-import 'package:book_search/models/book.dart';
+import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/core/util/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Description extends StatelessWidget {
@@ -11,7 +11,7 @@ class Description extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: kDefaultPadding),
-      child: Text(book.description, style: TextStyle(height: 1.5)),
+      child: Text('', style: TextStyle(height: 1.5)),
     );
   }
 }

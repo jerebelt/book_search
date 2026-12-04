@@ -1,6 +1,5 @@
-import 'package:book_search/constants.dart';
-import 'package:book_search/models/book.dart';
-import 'package:book_search/util/randomizer_color.dart';
+import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/core/util/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ItemCard extends StatelessWidget {
@@ -30,19 +29,16 @@ class ItemCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Hero(
-                tag: "${book.id}",
+                tag: "",
                 child: Image(image: AssetImage('assets/images/book-image.png')),
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: kDefaultPadding / 4),
-            child: Text(book.title, style: TextStyle(color: kTextLightColor)),
+            child: Text(book.title, style: TextStyle(color: Colors.black)),
           ),
-          Text(
-            "\$${book.price}",
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
+          Text("", style: TextStyle(fontWeight: FontWeight.bold)),
         ],
       ),
     );
