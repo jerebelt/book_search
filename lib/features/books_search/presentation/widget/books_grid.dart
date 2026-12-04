@@ -43,9 +43,9 @@ class _BooksGridState extends State<BooksGrid> {
     super.dispose();
   }
 
-  int _currentPage = 1;
-  bool _isLoadingMore = false;
-  bool _hastMore = true;
+  // int _currentPage = 1;
+  // bool _isLoadingMore = false;
+  // bool _hastMore = true;
   late final ScrollController controller;
 
   @override
