@@ -1,4 +1,4 @@
-import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'book_model.freezed.dart';

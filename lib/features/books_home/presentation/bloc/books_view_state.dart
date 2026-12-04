@@ -1,30 +1,30 @@
-part of 'search_bloc.dart';
+part of 'books_view_bloc.dart';
 
-enum SearchStatus { initial, success, failure }
+enum BooksViewStatus { initial, success, failure }
 
-final class SearchState extends Equatable {
-  const SearchState({
-    this.status = SearchStatus.initial,
+final class BooksViewState extends Equatable {
+  const BooksViewState({
+    this.status = BooksViewStatus.initial,
     this.books = const <Book>[],
     this.hasReachedMax = false,
     required this.pageNumber,
     required this.category,
   });
 
-  final SearchStatus status;
+  final BooksViewStatus status;
   final List<Book> books;
   final bool hasReachedMax;
   final int pageNumber;
   final String category;
 
-  SearchState copyWith({
-    SearchStatus? status,
+  BooksViewState copyWith({
+    BooksViewStatus? status,
     List<Book>? books,
     bool? hasReachedMax,
     int? pageNumber,
     String? category,
   }) {
-    return SearchState(
+    return BooksViewState(
       status: status ?? this.status,
       books: books ?? this.books,
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
@@ -35,7 +35,7 @@ final class SearchState extends Equatable {
 
   @override
   String toString() {
-    return '''Search { status: $status, hasReachedMax: $hasReachedMax, books: ${books.length}, pageNumber: $pageNumber }''';
+    return '''BooksView { status: $status, hasReachedMax: $hasReachedMax, books: ${books.length}, pageNumber: $pageNumber }''';
   }
 
   @override

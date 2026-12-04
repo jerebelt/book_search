@@ -1,8 +1,8 @@
-import 'package:book_search/features/books_search/presentation/bloc/search_bloc.dart';
+import 'package:book_search/features/books_home/presentation/bloc/books_view_bloc.dart';
 import 'package:book_search/core/util/constants.dart';
 import 'package:book_search/features/book_detail/presentation/screens/details_screen.dart';
-import 'package:book_search/features/books_search/presentation/widget/categories.dart';
-import 'package:book_search/features/books_search/presentation/widget/item_card.dart';
+import 'package:book_search/features/books_home/presentation/widget/categories.dart';
+import 'package:book_search/features/books_home/presentation/widget/item_card.dart';
 import 'package:book_search/core/util/randomizer_color.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +30,7 @@ class _BooksGridState extends State<BooksGrid> {
       final currentScroll = controller.position.pixels;
 
       if (currentScroll >= maxScroll - 300) {
-        context.read<SearchBloc>().add(SearchFetch());
+        context.read<BooksViewBloc>().add(BooksViewFetch());
         // context.read<BookViewModel>().fetchBooks();
       }
     });
@@ -64,8 +64,9 @@ class _BooksGridState extends State<BooksGrid> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
-            child: BlocBuilder<SearchBloc, SearchState>(
-              builder: (context, state) => state.status == SearchStatus.initial
+            child: BlocBuilder<BooksViewBloc, BooksViewState>(
+              builder: (context, state) =>
+                  state.status == BooksViewStatus.initial
                   ? Center(child: CircularProgressIndicator())
                   : GridView.builder(
                       itemCount: state.books.length,

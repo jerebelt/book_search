@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:book_search/core/di/injector.dart';
-import 'package:book_search/features/books_search/data/services/open_library_service.dart';
-import 'package:book_search/features/books_search/domain/entities/book.dart';
-import 'package:book_search/features/books_search/domain/repositories/book_search_repository.dart';
+import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/features/books_home/domain/repositories/book_search_repository.dart';
 import 'package:equatable/equatable.dart';
 
 import 'package:bloc/bloc.dart';
@@ -11,8 +10,8 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:stream_transform/stream_transform.dart';
 
-part 'search_event.dart';
-part 'search_state.dart';
+part 'books_view_event.dart';
+part 'books_view_state.dart';
 
 const throttleDuration = Duration(milliseconds: 100);
 
@@ -22,9 +21,10 @@ EventTransformer<E> throttleDroppable<E>(Duration duration) {
   };
 }
 
-class SearchBloc extends Bloc<SearchEvent, SearchState> {
-  SearchBloc() : super(const SearchState(pageNumber: 1, category: 'horror')) {
-    on<SearchFetch>(
+class BooksViewBloc extends Bloc<BooksViewEvent, BooksViewState> {
+  BooksViewBloc()
+    : super(const BooksViewState(pageNumber: 1, category: 'horror')) {
+    on<BooksViewFetch>(
       _onFetched,
       transformer: throttleDroppable(throttleDuration),
     );
@@ -32,14 +32,17 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   final BookSearchRepository _bookRepository = getIt<BookSearchRepository>();
 
   @override
-  void onChange(Change<SearchState> change) {
+  void onChange(Change<BooksViewState> change) {
     super.onChange(change);
     if (kDebugMode) {
       print(change);
     }
   }
 
-  Future<void> _onFetched(SearchFetch event, Emitter<SearchState> emit) async {
+  Future<void> _onFetched(
+    BooksViewFetch event,
+    Emitter<BooksViewState> emit,
+  ) async {
     if (state.hasReachedMax) return;
 
     try {
@@ -55,13 +58,13 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
 
       emit(
         state.copyWith(
-          status: SearchStatus.success,
+          status: BooksViewStatus.success,
           books: [...state.books, ...books],
           pageNumber: newPageNumber,
         ),
       );
     } catch (_) {
-      emit(state.copyWith(status: SearchStatus.failure));
+      emit(state.copyWith(status: BooksViewStatus.failure));
     }
   }
 }

@@ -1,5 +1,5 @@
-import 'package:book_search/features/books_search/data/models/book_model.dart';
-import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/features/books_home/data/models/book_model.dart';
+import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:dio/dio.dart';
 
 class OpenLibraryService {
