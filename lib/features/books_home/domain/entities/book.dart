@@ -1,5 +1,31 @@
 import 'package:equatable/equatable.dart';
 
+enum Categories {
+  terror,
+  romance,
+  scifi,
+  bio,
+  fantasy,
+  novels;
+
+  String get name {
+    switch (this) {
+      case Categories.terror:
+        return 'Terror';
+      case Categories.romance:
+        return 'Romance';
+      case Categories.scifi:
+        return 'Scifi';
+      case Categories.bio:
+        return 'Bio';
+      case Categories.fantasy:
+        return 'Fantasy';
+      case Categories.novels:
+        return 'Novels';
+    }
+  }
+}
+
 class Book extends Equatable {
   final String key;
   final String type;
