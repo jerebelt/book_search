@@ -12,7 +12,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: buildAppBar(),
       body: BlocProvider(
-        create: (_) => BooksViewBloc()..add(BooksViewFetch()),
+        create: (_) => BooksViewBloc()..add(const BooksQueryChanged('')),
         child: BooksGrid(),
       ),
     );

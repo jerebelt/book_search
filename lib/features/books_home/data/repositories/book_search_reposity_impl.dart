@@ -11,10 +11,10 @@ class BookSearchRepositoryImpl implements BookSearchRepository {
   Future<List<Book>> getBooks({
     String? query,
     int? pageNumber,
-    String? category,
+    List<String>? categories,
   }) async {
     final rawModels = await _remoteApiService.fetchBooks(
-      categories: [category ?? ''],
+      categories: categories ?? [''],
       page: pageNumber ?? 1,
       query: query ?? '',
     );

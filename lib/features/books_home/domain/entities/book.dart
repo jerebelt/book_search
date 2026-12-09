@@ -1,27 +1,54 @@
 import 'package:equatable/equatable.dart';
 
 enum CategoriesEnum {
-  terror,
-  romance,
-  scifi,
-  bio,
+  fiction,
   fantasy,
-  novels;
+  scifi,
+  horror,
+  thriller,
+  romance,
+  biography,
+  history;
 
   String get displayName {
     switch (this) {
-      case CategoriesEnum.terror:
-        return 'Terror';
-      case CategoriesEnum.romance:
-        return 'Romance';
-      case CategoriesEnum.scifi:
-        return 'Sci-Fi';
-      case CategoriesEnum.bio:
-        return 'Biografía';
+      case CategoriesEnum.fiction:
+        return 'Ficción';
       case CategoriesEnum.fantasy:
         return 'Fantasía';
-      case CategoriesEnum.novels:
-        return 'Novelas';
+      case CategoriesEnum.scifi:
+        return 'Ciencia Ficción';
+      case CategoriesEnum.horror:
+        return 'Terror';
+      case CategoriesEnum.thriller:
+        return 'Suspenso';
+      case CategoriesEnum.romance:
+        return 'Romance';
+      case CategoriesEnum.biography:
+        return 'Biografías';
+      case CategoriesEnum.history:
+        return 'Historia';
+    }
+  }
+
+  String get apiSubject {
+    switch (this) {
+      case CategoriesEnum.fiction:
+        return 'fiction';
+      case CategoriesEnum.fantasy:
+        return 'fantasy';
+      case CategoriesEnum.scifi:
+        return '"science fiction"';
+      case CategoriesEnum.horror:
+        return 'horror';
+      case CategoriesEnum.thriller:
+        return 'thrillers';
+      case CategoriesEnum.romance:
+        return 'romance';
+      case CategoriesEnum.biography:
+        return '"biography & autobiography"';
+      case CategoriesEnum.history:
+        return 'history';
     }
   }
 }

@@ -19,9 +19,6 @@ class _BooksGridState extends State<BooksGrid> {
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance.addPostFrameCallback(
-    //   (_) async => await context.read<BookViewModel>().fetchBooks(),
-    // );
     controller = ScrollController();
 
     controller.addListener(() {
@@ -31,52 +28,51 @@ class _BooksGridState extends State<BooksGrid> {
       final currentScroll = controller.position.pixels;
 
       if (currentScroll >= maxScroll - 300) {
-        context.read<BooksViewBloc>().add(BooksViewFetch());
-        // context.read<BookViewModel>().fetchBooks();
+        context.read<BooksViewBloc>().add(const BooksNextPageFetched());
       }
     });
   }
 
   @override
   void dispose() {
-    controller.dispose(); // Importante para evitar fugas de memoria
+    controller.dispose();
     super.dispose();
   }
 
-  // int _currentPage = 1;
-  // bool _isLoadingMore = false;
-  // bool _hastMore = true;
   late final ScrollController controller;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
-          child: Text(
-            "Terror",
-            style: Theme.of(context).textTheme.headlineMedium!
-                .copyWith(fontWeight: FontWeight.bold),
+    return BlocBuilder<BooksViewBloc, BooksViewState>(
+      builder: (context, state) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
+          //   child: Text(
+          //     "Terror",
+          //     style: Theme.of(context).textTheme.headlineMedium!
+          //         .copyWith(fontWeight: FontWeight.bold),
+          //   ),
+          // ),
+          CategoriesFilter<CategoriesEnum>(
+            values: CategoriesEnum.values,
+            labelBuilder: (category) => category.name,
+            initialCategories: [...state.selectedCategories],
+            onValueChanged: (category) {
+              context.read<BooksViewBloc>().add(BooksCategoryToggled(category));
+            },
           ),
-        ),
-        CategoriesFilter<CategoriesEnum>(
-          values: CategoriesEnum.values,
-          labelBuilder: (category) => category.name,
-          initialCategories: [CategoriesEnum.terror],
-          onCategoriesSelected: (selected) {
-            // Aquí puedes manejar las categorías seleccionadas
-          },
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
-            child: BlocBuilder<BooksViewBloc, BooksViewState>(
-              builder: (context, state) =>
-                  state.status == BooksViewStatus.initial
-                  ? Center(child: CircularProgressIndicator())
-                  : GridView.builder(
+          Expanded(
+            child:
+                state.status == BooksViewStatus.initial ||
+                    state.status == BooksViewStatus.loading
+                ? Center(child: CircularProgressIndicator())
+                : Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kDefaultPadding,
+                    ),
+                    child: GridView.builder(
                       itemCount: state.books.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -103,10 +99,10 @@ class _BooksGridState extends State<BooksGrid> {
                         );
                       },
                     ),
-            ),
+                  ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

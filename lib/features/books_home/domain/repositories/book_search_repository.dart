@@ -4,6 +4,6 @@ abstract class BookSearchRepository {
   Future<List<Book>> getBooks({
     String? query,
     int? pageNumber,
-    String? category,
+    List<String>? categories,
   });
 }

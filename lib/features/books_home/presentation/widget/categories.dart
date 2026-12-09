@@ -4,14 +4,14 @@ import 'package:material_ui/material_ui.dart';
 class CategoriesFilter<T extends Enum> extends StatefulWidget {
   final List<T> values;
   final String Function(T) labelBuilder;
-  final ValueChanged<List<T>>? onCategoriesSelected;
+  final ValueChanged<T>? onValueChanged;
   final List<T> initialCategories;
 
   const CategoriesFilter({
     super.key,
     required this.values,
     required this.labelBuilder,
-    this.onCategoriesSelected,
+    this.onValueChanged,
     this.initialCategories = const [],
   });
 
@@ -19,7 +19,8 @@ class CategoriesFilter<T extends Enum> extends StatefulWidget {
   State<CategoriesFilter<T>> createState() => _CategoriesFilterState<T>();
 }
 
-class _CategoriesFilterState<T extends Enum> extends State<CategoriesFilter<T>> {
+class _CategoriesFilterState<T extends Enum>
+    extends State<CategoriesFilter<T>> {
   late Set<T> selectedCategories;
 
   @override
@@ -45,7 +46,7 @@ class _CategoriesFilterState<T extends Enum> extends State<CategoriesFilter<T>> 
             final isSelected = selectedCategories.contains(category);
 
             return FilterChip(
-              label: Text(label),
+              label: Text(label[0].toUpperCase() + label.substring(1)),
               selected: isSelected,
               selectedColor: Colors.blueAccent,
               backgroundColor: Colors.grey[200],
@@ -62,7 +63,7 @@ class _CategoriesFilterState<T extends Enum> extends State<CategoriesFilter<T>> 
                     selectedCategories.remove(category);
                   }
                 });
-                widget.onCategoriesSelected?.call(selectedCategories.toList());
+                widget.onValueChanged?.call(category);
               },
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
