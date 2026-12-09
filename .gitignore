@@ -252,3 +252,4 @@ google-services.json
 .flutter-plugins
 # Widget Preview related
 .widget_preview/
+.env
