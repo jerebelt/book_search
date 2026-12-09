@@ -6,9 +6,9 @@ class GoogleBooksRemoteService {
   final _dioClient = getIt<DioClient>();
 
   Future<List<BookModel>> fetchBooks({
-    required String query,
-    required List<String> categories,
-    required int page,
+    String query = '',
+    List<String> categories = const [],
+    int page = 1,
     int limit = 20,
   }) async {
     final cleanQuery = query.trim();

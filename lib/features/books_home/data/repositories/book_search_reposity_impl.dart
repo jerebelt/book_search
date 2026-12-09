@@ -14,11 +14,11 @@ class BookSearchRepositoryImpl implements BookSearchRepository {
     String? category,
   }) async {
     final rawModels = await _remoteApiService.fetchBooks(
-      categories: [category!],
-      page: 1,
-      query: '',
+      categories: [category ?? ''],
+      page: pageNumber ?? 1,
+      query: query ?? '',
     );
-    // 2. Priorizamos los que tienen portada (sobre los modelos livianos)
+
     final sortedModels = [...rawModels]
       ..sort((a, b) {
         final aHasCover =
@@ -31,7 +31,6 @@ class BookSearchRepositoryImpl implements BookSearchRepository {
         return aHasCover ? -1 : 1;
       });
 
-    // 3. Una sola pasada: deduplicamos y convertimos a Entity solo los válidos
     final seen = <String>{};
     final books = <Book>[];
 
@@ -43,9 +42,7 @@ class BookSearchRepositoryImpl implements BookSearchRepository {
       final normalizedKey = '${title}_$firstAuthor';
 
       if (seen.add(normalizedKey)) {
-        books.add(
-          model.toEntity(),
-        ); // ✅ Solo se ejecuta para los libros finales
+        books.add(model.toEntity());
       }
     }
     return books;
