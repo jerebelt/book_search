@@ -46,6 +46,7 @@ class DioClient {
         queryParameters: queryParameters,
         cancelToken: cancelToken,
       );
+
       return response.data as T;
     } on DioException catch (e) {
       if (e.error is NetworkException) {

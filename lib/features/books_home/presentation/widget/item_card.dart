@@ -25,7 +25,7 @@ class ItemCard extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(kDefaultPadding),
               decoration: BoxDecoration(
-                color: color,
+                color: Colors.redAccent,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Hero(

@@ -5,6 +5,14 @@ class ErrorInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final exception = _mapDioException(err);
+    handler.reject(
+      DioException(
+        requestOptions: err.requestOptions,
+        response: err.response,
+        error: exception,
+        type: err.type,
+      ),
+    );
   }
 
   NetworkException _mapDioException(DioException err) {
