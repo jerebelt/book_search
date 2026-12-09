@@ -1,11 +1,11 @@
-import 'package:book_search/core/di/injector.dart';
+import 'package:book_search/core/injection/injector.dart';
 import 'package:book_search/core/util/constants.dart';
 import 'package:book_search/features/books_home/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setupDependencies();
+  await setupDependencies();
   runApp(const MyApp());
 }
 

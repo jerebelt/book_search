@@ -88,7 +88,7 @@ class _BooksGridState extends State<BooksGrid> {
                       itemBuilder: (context, index) {
                         final color = randomizeColor();
                         return ItemCard(
-                          key: ValueKey(state.books[index].key),
+                          key: ValueKey(state.books[index].id),
                           book: state.books[index],
                           color: color,
                           press: () => Navigator.push(

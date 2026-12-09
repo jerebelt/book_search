@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:book_search/core/di/injector.dart';
+import 'package:book_search/core/injection/injector.dart';
 import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:book_search/features/books_home/domain/repositories/book_search_repository.dart';
 import 'package:equatable/equatable.dart';
@@ -63,7 +63,10 @@ class BooksViewBloc extends Bloc<BooksViewEvent, BooksViewState> {
           pageNumber: newPageNumber,
         ),
       );
-    } catch (_) {
+    } catch (e, s) {
+      if (kDebugMode) {
+        print([e.toString(), s]);
+      }
       emit(state.copyWith(status: BooksViewStatus.failure));
     }
   }

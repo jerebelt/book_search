@@ -8,87 +8,67 @@ enum CategoriesEnum {
   fantasy,
   novels;
 
-  String get name {
+  String get displayName {
     switch (this) {
       case CategoriesEnum.terror:
         return 'Terror';
       case CategoriesEnum.romance:
         return 'Romance';
       case CategoriesEnum.scifi:
-        return 'Scifi';
+        return 'Sci-Fi';
       case CategoriesEnum.bio:
-        return 'Bio';
+        return 'Biografía';
       case CategoriesEnum.fantasy:
-        return 'Fantasy';
+        return 'Fantasía';
       case CategoriesEnum.novels:
-        return 'Novels';
+        return 'Novelas';
     }
   }
 }
 
 class Book extends Equatable {
-  final String key;
-  final String type;
+  final String id;
   final String title;
-  final String subtitle;
-  final List<String> authorKey;
-  final List<String> authorName;
-  final int firstPublishYear;
-  final int editionCount;
-  final int coverI;
-  final String coverEditionKey;
-  final List<String> isbn;
-  final List<String> language;
-  final int numberOfPagesMedian;
-  final List<String> subject;
-  final double ratingsAverage;
+  final String? subtitle;
+  final List<String> authors;
+  final String? description;
+  final int? publishYear;
+  final int? pageCount;
+  final String? coverUrl;
+  final List<String> categories;
+  final double rating;
   final int ratingsCount;
-  final int wantToReadCount;
-  final int currentlyReadingCount;
-  final int alreadyReadCount;
 
-  const new({
-    required this.key,
-    required this.type,
+  const Book({
+    required this.id,
     required this.title,
-    required this.subtitle,
-    required this.authorKey,
-    required this.authorName,
-    required this.firstPublishYear,
-    required this.editionCount,
-    required this.coverI,
-    required this.coverEditionKey,
-    required this.isbn,
-    required this.language,
-    required this.numberOfPagesMedian,
-    required this.subject,
-    required this.ratingsAverage,
-    required this.ratingsCount,
-    required this.wantToReadCount,
-    required this.currentlyReadingCount,
-    required this.alreadyReadCount,
+    this.subtitle,
+    this.authors = const [],
+    this.description,
+    this.publishYear,
+    this.pageCount,
+    this.coverUrl,
+    this.categories = const [],
+    this.rating = 0.0,
+    this.ratingsCount = 0,
   });
+
+  // Helper limpio para la UI
+  String get primaryAuthor =>
+      authors.isNotEmpty ? authors.first : 'Autor desconocido';
 
   @override
   List<Object?> get props => [
-    key,
-    type,
+    id,
     title,
     subtitle,
-    authorKey,
-    authorName,
-    firstPublishYear,
-    editionCount,
-    coverI,
-    coverEditionKey,
-    isbn,
-    language,
-    numberOfPagesMedian,
-    subject,
-    ratingsAverage,
+    authors,
+    description,
+    publishYear,
+    pageCount,
+    coverUrl,
+    categories,
+    rating,
     ratingsCount,
-    wantToReadCount,
-    currentlyReadingCount,
-    alreadyReadCount,
   ];
 }
