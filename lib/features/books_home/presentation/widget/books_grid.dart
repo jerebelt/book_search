@@ -78,9 +78,9 @@ class _BooksGridState extends State<BooksGrid> {
                       itemCount: state.books.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 0.75,
-                        mainAxisSpacing: kDefaultPadding,
-                        crossAxisSpacing: kDefaultPadding,
+                        childAspectRatio: 0.56,
+                        mainAxisSpacing: 20,
+                        crossAxisSpacing: 16,
                       ),
                       controller: controller,
                       itemBuilder: (context, index) {

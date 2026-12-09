@@ -1,4 +1,4 @@
-import 'package:book_search/core/injection/injector.dart';
+import 'package:book_search/injection/injector.dart';
 import 'package:book_search/features/books_home/data/services/google_books_remote_service.dart';
 import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:book_search/features/books_home/domain/repositories/book_search_repository.dart';

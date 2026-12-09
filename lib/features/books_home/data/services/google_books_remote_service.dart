@@ -1,4 +1,4 @@
-import 'package:book_search/core/injection/injector.dart';
+import 'package:book_search/injection/injector.dart';
 import 'package:book_search/core/network/dio_client.dart';
 import 'package:book_search/features/books_home/data/models/book_model.dart';
 
