@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum Categories {
+enum CategoriesEnum {
   terror,
   romance,
   scifi,
@@ -10,17 +10,17 @@ enum Categories {
 
   String get name {
     switch (this) {
-      case Categories.terror:
+      case CategoriesEnum.terror:
         return 'Terror';
-      case Categories.romance:
+      case CategoriesEnum.romance:
         return 'Romance';
-      case Categories.scifi:
+      case CategoriesEnum.scifi:
         return 'Scifi';
-      case Categories.bio:
+      case CategoriesEnum.bio:
         return 'Bio';
-      case Categories.fantasy:
+      case CategoriesEnum.fantasy:
         return 'Fantasy';
-      case Categories.novels:
+      case CategoriesEnum.novels:
         return 'Novels';
     }
   }
