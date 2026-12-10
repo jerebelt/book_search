@@ -34,24 +34,27 @@ class ItemCard extends StatelessWidget {
                   ),
                 ),
                 child: book.coverUrl != null
-                    ? CachedNetworkImage(
-                        imageUrl: book.coverUrl!,
-                        fit: BoxFit.cover,
-                        memCacheWidth: 350,
-                        fadeInDuration: const Duration(milliseconds: 200),
-                        placeholder: (_, _) => _BookCoverPlaceholder(
-                          title: book.title,
-                          author: book.primaryAuthor,
-                          isLoading: true,
-                        ),
-                        errorListener: (error) {
-                          debugPrint(
-                            '❌ ERROR IMAGEN (${book.title}): $error | URL: ${book.coverUrl}',
-                          );
-                        },
-                        errorWidget: (_, _, _) => _BookCoverPlaceholder(
-                          title: book.title,
-                          author: book.primaryAuthor,
+                    ? Hero(
+                        tag: book.id,
+                        child: CachedNetworkImage(
+                          imageUrl: book.coverUrl!,
+                          fit: BoxFit.cover,
+                          memCacheWidth: 350,
+                          fadeInDuration: const Duration(milliseconds: 200),
+                          placeholder: (_, _) => _BookCoverPlaceholder(
+                            title: book.title,
+                            author: book.primaryAuthor,
+                            isLoading: true,
+                          ),
+                          errorListener: (error) {
+                            debugPrint(
+                              '❌ ERROR IMAGEN (${book.title}): $error | URL: ${book.coverUrl}',
+                            );
+                          },
+                          errorWidget: (_, _, _) => _BookCoverPlaceholder(
+                            title: book.title,
+                            author: book.primaryAuthor,
+                          ),
                         ),
                       )
                     : _BookCoverPlaceholder(
