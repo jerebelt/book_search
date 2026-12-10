@@ -17,29 +17,34 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: press,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade900,
-                  border: Border.all(
-                    color: Colors.black.withValues(alpha: 0.08),
+          AspectRatio(
+            aspectRatio: 2 / 3,
+            child: Hero(
+              tag: book.id,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHighest,
+                    border: Border.all(
+                      color: theme.colorScheme.outlineVariant.withValues(
+                        alpha: 0.3,
+                      ),
+                    ),
                   ),
-                ),
-                child: book.coverUrl != null
-                    ? Hero(
-                        tag: book.id,
-                        child: CachedNetworkImage(
+                  child: book.coverUrl != null
+                      ? CachedNetworkImage(
                           imageUrl: book.coverUrl!,
                           fit: BoxFit.cover,
-                          memCacheWidth: 350,
+                          memCacheWidth: 400,
                           fadeInDuration: const Duration(milliseconds: 200),
                           placeholder: (_, _) => _BookCoverPlaceholder(
                             title: book.title,
@@ -48,27 +53,33 @@ class ItemCard extends StatelessWidget {
                           ),
                           errorListener: (error) {
                             debugPrint(
-                              '❌ ERROR IMAGEN (${book.title}): $error | URL: ${book.coverUrl}',
+                              'ERROR IMAGEN (${book.title}): $error | URL: ${book.coverUrl}',
                             );
                           },
                           errorWidget: (_, _, _) => _BookCoverPlaceholder(
                             title: book.title,
                             author: book.primaryAuthor,
                           ),
+                        )
+                      : _BookCoverPlaceholder(
+                          title: book.title,
+                          author: book.primaryAuthor,
                         ),
-                      )
-                    : _BookCoverPlaceholder(
-                        title: book.title,
-                        author: book.primaryAuthor,
-                      ),
+                ),
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: kDefaultPadding / 4),
-            child: Text(book.title, style: TextStyle(color: Colors.black)),
+          SizedBox(height: kDefaultPadding / 2),
+          Text(
+            book.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+              height: 1.2,
+            ),
           ),
-          Text("", style: TextStyle(fontWeight: FontWeight.bold)),
+          SizedBox(height: kDefaultPadding / 2),
         ],
       ),
     );

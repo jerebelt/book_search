@@ -48,14 +48,6 @@ class _BooksGridState extends State<BooksGrid> {
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Padding(
-          //   padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
-          //   child: Text(
-          //     "Terror",
-          //     style: Theme.of(context).textTheme.headlineMedium!
-          //         .copyWith(fontWeight: FontWeight.bold),
-          //   ),
-          // ),
           BookSearchBar(),
           CategoriesFilter<CategoriesEnum>(
             values: CategoriesEnum.values,
@@ -78,7 +70,7 @@ class _BooksGridState extends State<BooksGrid> {
                       itemCount: state.books.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 0.56,
+                        childAspectRatio: 0.54,
                         mainAxisSpacing: 20,
                         crossAxisSpacing: 16,
                       ),
