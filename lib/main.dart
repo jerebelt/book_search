@@ -10,7 +10,28 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   Bloc.observer = AppBlocObserver();
-  await setupDependencies();
+
+  // ErrorWidget.builder = (FlutterErrorDetails details) {
+  //   return Material(
+  //     color: Colors.red.shade900,
+  //     child: SafeArea(
+  //       child: Padding(
+  //         padding: const EdgeInsets.all(16),
+  //         child: SingleChildScrollView(
+  //           child: Text(
+  //             'ERROR EN RELEASE:\n\n${details.exceptionAsString()}',
+  //             style: const TextStyle(color: Colors.white, fontSize: 14),
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // };
+  try {
+    await setupDependencies();
+  } catch (e, stack) {
+    debugPrint('Error en inicialización: $e\n$stack');
+  }
   runApp(const MyApp());
 }
 

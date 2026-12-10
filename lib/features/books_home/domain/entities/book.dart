@@ -80,9 +80,15 @@ class Book extends Equatable {
     this.ratingsCount = 0,
   });
 
-  // Helper limpio para la UI
   String get primaryAuthor =>
       authors.isNotEmpty ? authors.first : 'Autor desconocido';
+
+  String? get highResCoverUrl {
+    if (coverUrl == null) return null;
+    return coverUrl!
+        .replaceAll('zoom=1', 'zoom=2')
+        .replaceAll('&edge=curl', '');
+  }
 
   @override
   List<Object?> get props => [
