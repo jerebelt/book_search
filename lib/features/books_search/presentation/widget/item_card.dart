@@ -6,13 +6,13 @@ import 'package:material_ui/material_ui.dart';
 class ItemCard extends StatelessWidget {
   final Book book;
   final Function() press;
-  final Color color;
+  final String? heroTag;
 
   const ItemCard({
     super.key,
     required this.book,
     required this.press,
-    required this.color,
+    this.heroTag,
   });
 
   @override
@@ -23,7 +23,7 @@ class ItemCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CoverImage(heroTag: book.id, imageUrl: book.coverUrl),
+          CoverImage(heroTag: heroTag, imageUrl: book.coverUrl),
 
           SizedBox(height: kDefaultPadding / 2),
           Text(

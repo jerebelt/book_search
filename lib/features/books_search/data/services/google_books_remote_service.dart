@@ -1,6 +1,6 @@
 import 'package:book_search/injection/injector.dart';
 import 'package:book_search/network/dio_client.dart';
-import 'package:book_search/features/books_home/data/models/book_model.dart';
+import 'package:book_search/features/books_search/data/models/book_model.dart';
 
 class GoogleBooksRemoteService {
   final _dioClient = getIt<DioClient>();

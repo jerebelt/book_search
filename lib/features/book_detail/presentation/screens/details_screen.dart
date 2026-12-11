@@ -3,10 +3,9 @@ import 'package:book_search/core/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DetailsScreen extends StatelessWidget {
-  const DetailsScreen({super.key, required this.book, required this.color});
+  const DetailsScreen({super.key, required this.book});
 
   final Book book;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,7 @@ class DetailsScreen extends StatelessWidget {
       elevation: 0,
       leading: IconButton(
         onPressed: () => Navigator.pop(context),
-        icon: Icon(Icons.arrow_back, color: Colors.white),
+        icon: Icon(Icons.arrow_back, color: theme.colorScheme.onPrimary),
       ),
     );
   }
