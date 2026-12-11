@@ -1,11 +1,11 @@
 import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:book_search/features/books_home/presentation/bloc/books_view_bloc.dart';
-import 'package:book_search/core/util/constants.dart';
+import 'package:book_search/util/constants.dart';
 import 'package:book_search/features/book_detail/presentation/screens/details_screen.dart';
 import 'package:book_search/features/books_home/presentation/widget/book_search_bar.dart';
 import 'package:book_search/features/books_home/presentation/widget/categories.dart';
 import 'package:book_search/features/books_home/presentation/widget/item_card.dart';
-import 'package:book_search/core/util/randomizer_color.dart';
+import 'package:book_search/util/randomizer_color.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 

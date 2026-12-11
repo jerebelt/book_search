@@ -1,4 +1,4 @@
-import 'package:book_search/core/network/dio_client.dart';
+import 'package:book_search/network/dio_client.dart';
 import 'package:book_search/features/books_home/data/repositories/book_search_reposity_impl.dart';
 import 'package:book_search/features/books_home/data/services/google_books_remote_service.dart';
 import 'package:book_search/features/books_home/domain/repositories/book_search_repository.dart';

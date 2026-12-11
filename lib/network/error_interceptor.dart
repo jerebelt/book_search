@@ -1,4 +1,4 @@
-import 'package:book_search/core/network/network_exceptions.dart';
+import 'package:book_search/network/network_exceptions.dart';
 import 'package:dio/dio.dart';
 
 class ErrorInterceptor extends Interceptor {

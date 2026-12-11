@@ -41,6 +41,11 @@ class BookSearchRepositoryImpl implements BookSearchRepository {
           : '';
       final normalizedKey = '${title}_$firstAuthor';
 
+      final hasCover =
+          model.volumeInfo.imageLinks?.thumbnail != null ||
+          model.volumeInfo.imageLinks?.smallThumbnail != null;
+
+      if (!hasCover) continue;
       if (seen.add(normalizedKey)) {
         books.add(model.toEntity());
       }

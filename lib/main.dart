@@ -1,7 +1,7 @@
-import 'package:book_search/core/theme/theme.dart';
-import 'package:book_search/core/theme/util_font.dart';
+import 'package:book_search/theme/theme.dart';
+import 'package:book_search/theme/util_font.dart';
 import 'package:book_search/injection/injector.dart';
-import 'package:book_search/core/util/app_bloc_observer.dart';
+import 'package:book_search/util/app_bloc_observer.dart';
 import 'package:book_search/features/books_home/presentation/screens/home_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
