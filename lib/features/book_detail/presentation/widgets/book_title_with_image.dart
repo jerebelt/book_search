@@ -24,15 +24,28 @@ class BookTitleWithImage extends StatelessWidget {
             children: [
               Text(
                 book.primaryAuthor,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodyMedium!.copyWith(
                   color: theme.colorScheme.onPrimary,
                 ),
               ),
-              Text(
-                book.title,
-                style: theme.textTheme.headlineMedium!.copyWith(
-                  color: theme.colorScheme.onPrimary,
-                  fontWeight: FontWeight.bold,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.52,
+                    ),
+                    child: Text(
+                      book.title,
+                      style: theme.textTheme.headlineMedium!.copyWith(
+                        color: theme.colorScheme.onPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ),
               ),
               SizedBox(height: kDefaultPadding / 2),

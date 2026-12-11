@@ -45,16 +45,16 @@ class LabelsHeader extends StatelessWidget {
                   ),
               ],
             ),
-            SizedBox(height: kDefaultPadding / 2),
-            book.rating != 0
-                ? Text(
-                    'Rating: ${book.rating}',
-                    style: theme.textTheme.titleMedium!.copyWith(
-                      color: theme.colorScheme.onSecondaryContainer,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  )
-                : const SizedBox.shrink(),
+            // SizedBox(height: kDefaultPadding / 2),
+            // book.rating != 0
+            //     ? Text(
+            //         'Rating: ${book.rating}',
+            //         style: theme.textTheme.titleMedium!.copyWith(
+            //           color: theme.colorScheme.onSecondaryContainer,
+            //           fontWeight: FontWeight.bold,
+            //         ),
+            //       )
+            //     : const SizedBox.shrink(),
           ],
         ),
       ),
