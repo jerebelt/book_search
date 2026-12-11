@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../domain/entities/book.dart';
+import '../../../../core/domain/entities/book.dart';
 
 part 'book_model.freezed.dart';
 part 'book_model.g.dart';

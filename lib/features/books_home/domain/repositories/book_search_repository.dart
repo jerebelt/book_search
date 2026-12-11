@@ -1,4 +1,4 @@
-import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 
 abstract class BookSearchRepository {
   Future<List<Book>> getBooks({

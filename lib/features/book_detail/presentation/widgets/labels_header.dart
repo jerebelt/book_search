@@ -1,5 +1,5 @@
 import 'package:book_search/util/constants.dart';
-import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LabelsHeader extends StatelessWidget {

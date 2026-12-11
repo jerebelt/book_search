@@ -1,4 +1,4 @@
-import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 import 'package:book_search/features/books_home/presentation/bloc/books_view_bloc.dart';
 import 'package:book_search/util/constants.dart';
 import 'package:book_search/features/book_detail/presentation/screens/details_screen.dart';

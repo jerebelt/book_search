@@ -1,3 +1,4 @@
+import 'package:book_search/core/presentation/cubit/user_cubit.dart';
 import 'package:book_search/theme/theme.dart';
 import 'package:book_search/theme/util_font.dart';
 import 'package:book_search/injection/injector.dart';
@@ -45,13 +46,16 @@ class MyApp extends StatelessWidget {
     TextTheme textTheme = createTextTheme(context, "Aleo", "Aleo");
     MaterialTheme theme = MaterialTheme(textTheme);
 
-    return MaterialApp(
-      // TODO Fix theme, dark doesn't change the text scheme color
-      // theme: brightness == Brightness.light ? theme.light() : theme.dark(),
-      theme: theme.light(),
-      debugShowCheckedModeBanner: false,
-      title: 'Book Search Demo',
-      home: const HomeScreen(),
+    return BlocProvider(
+      create: (_) => UserCubit()..loadSavedBooks(),
+      child: MaterialApp(
+        // TODO Fix theme, dark doesn't change the text scheme color
+        // theme: brightness == Brightness.light ? theme.light() : theme.dark(),
+        theme: theme.light(),
+        debugShowCheckedModeBanner: false,
+        title: 'Book Search Demo',
+        home: const HomeScreen(),
+      ),
     );
   }
 }
