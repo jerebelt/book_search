@@ -6,14 +6,8 @@ import 'package:material_ui/material_ui.dart';
 class ItemCard extends StatelessWidget {
   final Book book;
   final Function() press;
-  final String? heroTag;
 
-  const ItemCard({
-    super.key,
-    required this.book,
-    required this.press,
-    this.heroTag,
-  });
+  const ItemCard({super.key, required this.book, required this.press});
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +17,7 @@ class ItemCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CoverImage(heroTag: heroTag, imageUrl: book.coverUrl),
-
+          CoverImage(imageUrl: book.coverUrl, heroTag: book.id),
           SizedBox(height: kDefaultPadding / 2),
           Text(
             book.title,

@@ -107,60 +107,113 @@ class _BooksSearchScreenState extends State<BooksSearchScreen> {
                         ],
                       ),
                     ),
-                    if (!_showOnlyFavorites) ...[
-                      const BookSearchBar(),
-                      CategoriesFilter<CategoriesEnum>(
-                        values: CategoriesEnum.values,
-                        labelBuilder: (category) => category.displayName,
-                        initialCategories: [...state.selectedCategories],
-                        onValueChanged: (category) {
-                          context.read<BooksViewBloc>().add(
-                            BooksCategoryToggled(category),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeInOut,
+                      child: _showOnlyFavorites
+                          ? const SizedBox.shrink()
+                          : Column(
+                              children: [
+                                const BookSearchBar(),
+                                CategoriesFilter<CategoriesEnum>(
+                                  values: CategoriesEnum.values,
+                                  labelBuilder: (category) =>
+                                      category.displayName,
+                                  initialCategories: [
+                                    ...state.selectedCategories,
+                                  ],
+                                  onValueChanged: (category) {
+                                    context.read<BooksViewBloc>().add(
+                                      BooksCategoryToggled(category),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                    ),
+                    // if (!_showOnlyFavorites) ...[
+                    //   const BookSearchBar(),
+                    //   CategoriesFilter<CategoriesEnum>(
+                    //     values: CategoriesEnum.values,
+                    //     labelBuilder: (category) => category.displayName,
+                    //     initialCategories: [...state.selectedCategories],
+                    //     onValueChanged: (category) {
+                    //       context.read<BooksViewBloc>().add(
+                    //         BooksCategoryToggled(category),
+                    //       );
+                    //     },
+                    //   ),
+                    // ],
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        switchInCurve: Curves.easeOut,
+                        switchOutCurve: Curves.easeIn,
+                        transitionBuilder: (child, animation) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: ScaleTransition(
+                              scale: Tween<double>(
+                                begin: 0.96,
+                                end: 1.0,
+                              ).animate(animation),
+                              child: child,
+                            ),
                           );
                         },
-                      ),
-                    ],
-                    Expanded(
-                      child: isLoading
-                          ? const Center(child: CircularProgressIndicator())
-                          : _showOnlyFavorites && booksToShow.isEmpty
-                          ? const Center(
-                              child: Text('Todavía no tenés libros favoritos'),
-                            )
-                          : Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: kDefaultPadding,
-                              ),
-                              child: GridView.builder(
-                                controller: _showOnlyFavorites
-                                    ? null
-                                    : _controller,
-                                keyboardDismissBehavior:
-                                    ScrollViewKeyboardDismissBehavior.onDrag,
-                                itemCount: booksToShow.length,
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 2,
-                                      childAspectRatio: 0.54,
-                                      mainAxisSpacing: 20,
-                                      crossAxisSpacing: 16,
-                                    ),
-                                itemBuilder: (context, index) {
-                                  final book = booksToShow[index];
-                                  return ItemCard(
-                                    key: ValueKey(book.id),
-                                    book: book,
-                                    press: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            DetailsScreen(book: book),
+                        child: isLoading
+                            ? const Center(
+                                key: ValueKey('loading'),
+                                child: CircularProgressIndicator(),
+                              )
+                            : _showOnlyFavorites && booksToShow.isEmpty
+                            ? const Center(
+                                key: ValueKey('empty_favs'),
+                                child: Text(
+                                  'Todavía no tenés libros favoritos',
+                                ),
+                              )
+                            : Padding(
+                                // ✅ La Key distinta obliga a AnimatedSwitcher a disparar la animación
+                                key: ValueKey(
+                                  _showOnlyFavorites
+                                      ? 'grid_favs'
+                                      : 'grid_explore',
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: kDefaultPadding,
+                                ),
+                                child: GridView.builder(
+                                  controller: _showOnlyFavorites
+                                      ? null
+                                      : _controller,
+                                  keyboardDismissBehavior:
+                                      ScrollViewKeyboardDismissBehavior.onDrag,
+                                  itemCount: booksToShow.length,
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: 2,
+                                        childAspectRatio: 0.54,
+                                        mainAxisSpacing: 20,
+                                        crossAxisSpacing: 16,
                                       ),
-                                    ),
-                                  );
-                                },
+                                  itemBuilder: (context, index) {
+                                    final book = booksToShow[index];
+                                    return ItemCard(
+                                      key: ValueKey(book.id),
+                                      book: book,
+                                      press: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              DetailsScreen(book: book),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
                               ),
-                            ),
+                      ),
                     ),
                   ],
                 ),
