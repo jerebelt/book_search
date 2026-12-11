@@ -1,6 +1,6 @@
-import 'package:book_search/core/network/api_key_interceptor.dart';
-import 'package:book_search/core/network/error_interceptor.dart';
-import 'package:book_search/core/network/network_exceptions.dart';
+import 'package:book_search/network/api_key_interceptor.dart';
+import 'package:book_search/network/error_interceptor.dart';
+import 'package:book_search/network/network_exceptions.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 

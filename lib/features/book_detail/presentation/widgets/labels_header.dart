@@ -1,9 +1,9 @@
-import 'package:book_search/core/util/constants.dart';
+import 'package:book_search/util/constants.dart';
 import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
 
-class Header extends StatelessWidget {
-  const Header({super.key, required this.book});
+class LabelsHeader extends StatelessWidget {
+  const LabelsHeader({super.key, required this.book});
 
   final Book book;
 
@@ -29,7 +29,7 @@ class Header extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
-                      vertical: 4,
+                      vertical: 6,
                     ),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.secondaryContainer,
@@ -45,16 +45,16 @@ class Header extends StatelessWidget {
                   ),
               ],
             ),
-            SizedBox(height: kDefaultPadding / 2),
-            book.rating != 0
-                ? Text(
-                    'Rating: ${book.rating}',
-                    style: theme.textTheme.titleMedium!.copyWith(
-                      color: theme.colorScheme.onSecondaryContainer,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  )
-                : const SizedBox.shrink(),
+            // SizedBox(height: kDefaultPadding / 2),
+            // book.rating != 0
+            //     ? Text(
+            //         'Rating: ${book.rating}',
+            //         style: theme.textTheme.titleMedium!.copyWith(
+            //           color: theme.colorScheme.onSecondaryContainer,
+            //           fontWeight: FontWeight.bold,
+            //         ),
+            //       )
+            //     : const SizedBox.shrink(),
           ],
         ),
       ),

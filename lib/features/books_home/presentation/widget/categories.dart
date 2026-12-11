@@ -1,4 +1,4 @@
-import 'package:book_search/core/util/constants.dart';
+import 'package:book_search/util/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoriesFilter<T extends Enum> extends StatefulWidget {
@@ -48,13 +48,6 @@ class _CategoriesFilterState<T extends Enum>
             return FilterChip(
               label: Text(label[0].toUpperCase() + label.substring(1)),
               selected: isSelected,
-              selectedColor: Colors.blueAccent,
-              backgroundColor: Colors.grey[200],
-              labelStyle: TextStyle(
-                color: isSelected ? Colors.white : Colors.black87,
-                fontWeight: FontWeight.bold,
-              ),
-              checkmarkColor: Colors.white,
               onSelected: (selected) {
                 setState(() {
                   if (selected) {

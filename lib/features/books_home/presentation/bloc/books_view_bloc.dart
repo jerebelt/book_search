@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:book_search/injection/injector.dart';
-import 'package:book_search/core/network/network_exceptions.dart';
+import 'package:book_search/network/network_exceptions.dart';
 import 'package:book_search/features/books_home/domain/entities/book.dart';
 import 'package:book_search/features/books_home/domain/repositories/book_search_repository.dart';
 import 'package:equatable/equatable.dart';
