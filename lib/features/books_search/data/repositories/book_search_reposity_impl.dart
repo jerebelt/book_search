@@ -1,21 +1,55 @@
-import 'package:book_search/core/di/injector.dart';
-import 'package:book_search/features/books_search/data/services/open_library_service.dart';
-import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/injection/injector.dart';
+import 'package:book_search/features/books_search/data/services/google_books_remote_service.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 import 'package:book_search/features/books_search/domain/repositories/book_search_repository.dart';
 
 class BookSearchRepositoryImpl implements BookSearchRepository {
-  late final OpenLibraryService _remoteApiService = getIt<OpenLibraryService>();
+  late final GoogleBooksRemoteService _remoteApiService =
+      getIt<GoogleBooksRemoteService>();
 
   @override
   Future<List<Book>> getBooks({
     String? query,
     int? pageNumber,
-    String? category,
+    List<String>? categories,
   }) async {
-    final response = await _remoteApiService.fetchBooks(
-      page: pageNumber,
-      category: category,
+    final rawModels = await _remoteApiService.fetchBooks(
+      categories: categories ?? [''],
+      page: pageNumber ?? 1,
+      query: query ?? '',
     );
-    return response;
+
+    final sortedModels = [...rawModels]
+      ..sort((a, b) {
+        final aHasCover =
+            a.volumeInfo.imageLinks?.thumbnail != null ||
+            a.volumeInfo.imageLinks?.smallThumbnail != null;
+        final bHasCover =
+            b.volumeInfo.imageLinks?.thumbnail != null ||
+            b.volumeInfo.imageLinks?.smallThumbnail != null;
+        if (aHasCover == bHasCover) return 0;
+        return aHasCover ? -1 : 1;
+      });
+
+    final seen = <String>{};
+    final books = <Book>[];
+
+    for (final model in sortedModels) {
+      final title = model.volumeInfo.title.toLowerCase().trim();
+      final firstAuthor = (model.volumeInfo.authors?.isNotEmpty ?? false)
+          ? model.volumeInfo.authors!.first.toLowerCase().trim()
+          : '';
+      final normalizedKey = '${title}_$firstAuthor';
+
+      final hasCover =
+          model.volumeInfo.imageLinks?.thumbnail != null ||
+          model.volumeInfo.imageLinks?.smallThumbnail != null;
+
+      if (!hasCover) continue;
+      if (seen.add(normalizedKey)) {
+        books.add(model.toEntity());
+      }
+    }
+    return books;
   }
 }

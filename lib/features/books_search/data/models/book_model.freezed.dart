@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookModel {
 
- String get key; String get title; String? get type; String? get subtitle;@JsonKey(name: 'author_key') List<String>? get authorKey;@JsonKey(name: 'author_name') List<String>? get authorName;@JsonKey(name: 'first_publish_year') int? get firstPublishYear;@JsonKey(name: 'edition_count') int? get editionCount;@JsonKey(name: 'cover_i') int? get coverI;@JsonKey(name: 'cover_edition_key') String? get coverEditionKey; List<String>? get isbn; List<String>? get language;@JsonKey(name: 'number_of_pages_median') int? get numberOfPagesMedian; List<String>? get subject;@JsonKey(name: 'ratings_average') double? get ratingsAverage;@JsonKey(name: 'ratings_count') int? get ratingsCount;@JsonKey(name: 'want_to_read_count') int? get wantToReadCount;@JsonKey(name: 'currently_reading_count') int? get currentlyReadingCount;@JsonKey(name: 'already_read_count') int? get alreadyReadCount;
+ String get id; VolumeInfoModel get volumeInfo;
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BookModelCopyWith<BookModel> get copyWith => _$BookModelCopyWithImpl<BookModel>
 @override
 bool operator ==(Object other) {
   final _this = this as BookModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookModel&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&const DeepCollectionEquality().equals(other.authorKey, _this.authorKey)&&const DeepCollectionEquality().equals(other.authorName, _this.authorName)&&(identical(other.firstPublishYear, _this.firstPublishYear) || other.firstPublishYear == _this.firstPublishYear)&&(identical(other.editionCount, _this.editionCount) || other.editionCount == _this.editionCount)&&(identical(other.coverI, _this.coverI) || other.coverI == _this.coverI)&&(identical(other.coverEditionKey, _this.coverEditionKey) || other.coverEditionKey == _this.coverEditionKey)&&const DeepCollectionEquality().equals(other.isbn, _this.isbn)&&const DeepCollectionEquality().equals(other.language, _this.language)&&(identical(other.numberOfPagesMedian, _this.numberOfPagesMedian) || other.numberOfPagesMedian == _this.numberOfPagesMedian)&&const DeepCollectionEquality().equals(other.subject, _this.subject)&&(identical(other.ratingsAverage, _this.ratingsAverage) || other.ratingsAverage == _this.ratingsAverage)&&(identical(other.ratingsCount, _this.ratingsCount) || other.ratingsCount == _this.ratingsCount)&&(identical(other.wantToReadCount, _this.wantToReadCount) || other.wantToReadCount == _this.wantToReadCount)&&(identical(other.currentlyReadingCount, _this.currentlyReadingCount) || other.currentlyReadingCount == _this.currentlyReadingCount)&&(identical(other.alreadyReadCount, _this.alreadyReadCount) || other.alreadyReadCount == _this.alreadyReadCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.volumeInfo, _this.volumeInfo) || other.volumeInfo == _this.volumeInfo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BookModel;
-  return Object.hashAll([runtimeType,_this.key,_this.title,_this.type,_this.subtitle,const DeepCollectionEquality().hash(_this.authorKey),const DeepCollectionEquality().hash(_this.authorName),_this.firstPublishYear,_this.editionCount,_this.coverI,_this.coverEditionKey,const DeepCollectionEquality().hash(_this.isbn),const DeepCollectionEquality().hash(_this.language),_this.numberOfPagesMedian,const DeepCollectionEquality().hash(_this.subject),_this.ratingsAverage,_this.ratingsCount,_this.wantToReadCount,_this.currentlyReadingCount,_this.alreadyReadCount]);
+  return Object.hash(runtimeType,_this.id,_this.volumeInfo);
 }
 
 @override
 String toString() {
   final _this = this as BookModel;
-  return 'BookModel(key: ${_this.key}, title: ${_this.title}, type: ${_this.type}, subtitle: ${_this.subtitle}, authorKey: ${_this.authorKey}, authorName: ${_this.authorName}, firstPublishYear: ${_this.firstPublishYear}, editionCount: ${_this.editionCount}, coverI: ${_this.coverI}, coverEditionKey: ${_this.coverEditionKey}, isbn: ${_this.isbn}, language: ${_this.language}, numberOfPagesMedian: ${_this.numberOfPagesMedian}, subject: ${_this.subject}, ratingsAverage: ${_this.ratingsAverage}, ratingsCount: ${_this.ratingsCount}, wantToReadCount: ${_this.wantToReadCount}, currentlyReadingCount: ${_this.currentlyReadingCount}, alreadyReadCount: ${_this.alreadyReadCount})';
+  return 'BookModel(id: ${_this.id}, volumeInfo: ${_this.volumeInfo})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $BookModelCopyWith<$Res>  {
   factory $BookModelCopyWith(BookModel value, $Res Function(BookModel) _then) = _$BookModelCopyWithImpl;
 @useResult
 $Res call({
- String key, String title, String? type, String? subtitle,@JsonKey(name: 'author_key') List<String>? authorKey,@JsonKey(name: 'author_name') List<String>? authorName,@JsonKey(name: 'first_publish_year') int? firstPublishYear,@JsonKey(name: 'edition_count') int? editionCount,@JsonKey(name: 'cover_i') int? coverI,@JsonKey(name: 'cover_edition_key') String? coverEditionKey, List<String>? isbn, List<String>? language,@JsonKey(name: 'number_of_pages_median') int? numberOfPagesMedian, List<String>? subject,@JsonKey(name: 'ratings_average') double? ratingsAverage,@JsonKey(name: 'ratings_count') int? ratingsCount,@JsonKey(name: 'want_to_read_count') int? wantToReadCount,@JsonKey(name: 'currently_reading_count') int? currentlyReadingCount,@JsonKey(name: 'already_read_count') int? alreadyReadCount
+ String id, VolumeInfoModel volumeInfo
 });
 
 
-
+$VolumeInfoModelCopyWith<$Res> get volumeInfo;
 
 }
 /// @nodoc
@@ -71,31 +71,23 @@ class _$BookModelCopyWithImpl<$Res>
 
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? key = null,Object? title = null,Object? type = freezed,Object? subtitle = freezed,Object? authorKey = freezed,Object? authorName = freezed,Object? firstPublishYear = freezed,Object? editionCount = freezed,Object? coverI = freezed,Object? coverEditionKey = freezed,Object? isbn = freezed,Object? language = freezed,Object? numberOfPagesMedian = freezed,Object? subject = freezed,Object? ratingsAverage = freezed,Object? ratingsCount = freezed,Object? wantToReadCount = freezed,Object? currentlyReadingCount = freezed,Object? alreadyReadCount = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? volumeInfo = null,}) {
   return _then(BookModel(
-key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String?,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
-as String?,authorKey: freezed == authorKey ? _self.authorKey : authorKey // ignore: cast_nullable_to_non_nullable
-as List<String>?,authorName: freezed == authorName ? _self.authorName : authorName // ignore: cast_nullable_to_non_nullable
-as List<String>?,firstPublishYear: freezed == firstPublishYear ? _self.firstPublishYear : firstPublishYear // ignore: cast_nullable_to_non_nullable
-as int?,editionCount: freezed == editionCount ? _self.editionCount : editionCount // ignore: cast_nullable_to_non_nullable
-as int?,coverI: freezed == coverI ? _self.coverI : coverI // ignore: cast_nullable_to_non_nullable
-as int?,coverEditionKey: freezed == coverEditionKey ? _self.coverEditionKey : coverEditionKey // ignore: cast_nullable_to_non_nullable
-as String?,isbn: freezed == isbn ? _self.isbn : isbn // ignore: cast_nullable_to_non_nullable
-as List<String>?,language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
-as List<String>?,numberOfPagesMedian: freezed == numberOfPagesMedian ? _self.numberOfPagesMedian : numberOfPagesMedian // ignore: cast_nullable_to_non_nullable
-as int?,subject: freezed == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
-as List<String>?,ratingsAverage: freezed == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
-as double?,ratingsCount: freezed == ratingsCount ? _self.ratingsCount : ratingsCount // ignore: cast_nullable_to_non_nullable
-as int?,wantToReadCount: freezed == wantToReadCount ? _self.wantToReadCount : wantToReadCount // ignore: cast_nullable_to_non_nullable
-as int?,currentlyReadingCount: freezed == currentlyReadingCount ? _self.currentlyReadingCount : currentlyReadingCount // ignore: cast_nullable_to_non_nullable
-as int?,alreadyReadCount: freezed == alreadyReadCount ? _self.alreadyReadCount : alreadyReadCount // ignore: cast_nullable_to_non_nullable
-as int?,
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,volumeInfo: null == volumeInfo ? _self.volumeInfo : volumeInfo // ignore: cast_nullable_to_non_nullable
+as VolumeInfoModel,
   ));
 }
-
+/// Create a copy of BookModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeInfoModelCopyWith<$Res> get volumeInfo {
+  
+  return $VolumeInfoModelCopyWith<$Res>(_self.volumeInfo, (value) {
+    return _then(_self.copyWith(volumeInfo: value));
+  });
+}
 }
 
 
@@ -177,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String key,  String title,  String? type,  String? subtitle, @JsonKey(name: 'author_key')  List<String>? authorKey, @JsonKey(name: 'author_name')  List<String>? authorName, @JsonKey(name: 'first_publish_year')  int? firstPublishYear, @JsonKey(name: 'edition_count')  int? editionCount, @JsonKey(name: 'cover_i')  int? coverI, @JsonKey(name: 'cover_edition_key')  String? coverEditionKey,  List<String>? isbn,  List<String>? language, @JsonKey(name: 'number_of_pages_median')  int? numberOfPagesMedian,  List<String>? subject, @JsonKey(name: 'ratings_average')  double? ratingsAverage, @JsonKey(name: 'ratings_count')  int? ratingsCount, @JsonKey(name: 'want_to_read_count')  int? wantToReadCount, @JsonKey(name: 'currently_reading_count')  int? currentlyReadingCount, @JsonKey(name: 'already_read_count')  int? alreadyReadCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  VolumeInfoModel volumeInfo)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookModel() when $default != null:
-return $default(_that.key,_that.title,_that.type,_that.subtitle,_that.authorKey,_that.authorName,_that.firstPublishYear,_that.editionCount,_that.coverI,_that.coverEditionKey,_that.isbn,_that.language,_that.numberOfPagesMedian,_that.subject,_that.ratingsAverage,_that.ratingsCount,_that.wantToReadCount,_that.currentlyReadingCount,_that.alreadyReadCount);case _:
+return $default(_that.id,_that.volumeInfo);case _:
   return orElse();
 
 }
@@ -198,10 +190,10 @@ return $default(_that.key,_that.title,_that.type,_that.subtitle,_that.authorKey,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String key,  String title,  String? type,  String? subtitle, @JsonKey(name: 'author_key')  List<String>? authorKey, @JsonKey(name: 'author_name')  List<String>? authorName, @JsonKey(name: 'first_publish_year')  int? firstPublishYear, @JsonKey(name: 'edition_count')  int? editionCount, @JsonKey(name: 'cover_i')  int? coverI, @JsonKey(name: 'cover_edition_key')  String? coverEditionKey,  List<String>? isbn,  List<String>? language, @JsonKey(name: 'number_of_pages_median')  int? numberOfPagesMedian,  List<String>? subject, @JsonKey(name: 'ratings_average')  double? ratingsAverage, @JsonKey(name: 'ratings_count')  int? ratingsCount, @JsonKey(name: 'want_to_read_count')  int? wantToReadCount, @JsonKey(name: 'currently_reading_count')  int? currentlyReadingCount, @JsonKey(name: 'already_read_count')  int? alreadyReadCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  VolumeInfoModel volumeInfo)  $default,) {final _that = this;
 switch (_that) {
 case _BookModel():
-return $default(_that.key,_that.title,_that.type,_that.subtitle,_that.authorKey,_that.authorName,_that.firstPublishYear,_that.editionCount,_that.coverI,_that.coverEditionKey,_that.isbn,_that.language,_that.numberOfPagesMedian,_that.subject,_that.ratingsAverage,_that.ratingsCount,_that.wantToReadCount,_that.currentlyReadingCount,_that.alreadyReadCount);case _:
+return $default(_that.id,_that.volumeInfo);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -218,10 +210,10 @@ return $default(_that.key,_that.title,_that.type,_that.subtitle,_that.authorKey,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String key,  String title,  String? type,  String? subtitle, @JsonKey(name: 'author_key')  List<String>? authorKey, @JsonKey(name: 'author_name')  List<String>? authorName, @JsonKey(name: 'first_publish_year')  int? firstPublishYear, @JsonKey(name: 'edition_count')  int? editionCount, @JsonKey(name: 'cover_i')  int? coverI, @JsonKey(name: 'cover_edition_key')  String? coverEditionKey,  List<String>? isbn,  List<String>? language, @JsonKey(name: 'number_of_pages_median')  int? numberOfPagesMedian,  List<String>? subject, @JsonKey(name: 'ratings_average')  double? ratingsAverage, @JsonKey(name: 'ratings_count')  int? ratingsCount, @JsonKey(name: 'want_to_read_count')  int? wantToReadCount, @JsonKey(name: 'currently_reading_count')  int? currentlyReadingCount, @JsonKey(name: 'already_read_count')  int? alreadyReadCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  VolumeInfoModel volumeInfo)?  $default,) {final _that = this;
 switch (_that) {
 case _BookModel() when $default != null:
-return $default(_that.key,_that.title,_that.type,_that.subtitle,_that.authorKey,_that.authorName,_that.firstPublishYear,_that.editionCount,_that.coverI,_that.coverEditionKey,_that.isbn,_that.language,_that.numberOfPagesMedian,_that.subject,_that.ratingsAverage,_that.ratingsCount,_that.wantToReadCount,_that.currentlyReadingCount,_that.alreadyReadCount);case _:
+return $default(_that.id,_that.volumeInfo);case _:
   return null;
 
 }
@@ -233,68 +225,11 @@ return $default(_that.key,_that.title,_that.type,_that.subtitle,_that.authorKey,
 @JsonSerializable()
 
 class _BookModel extends BookModel {
-  const _BookModel({required this.key, required this.title, this.type, this.subtitle, @JsonKey(name: 'author_key')  List<String>? authorKey, @JsonKey(name: 'author_name')  List<String>? authorName, @JsonKey(name: 'first_publish_year') this.firstPublishYear, @JsonKey(name: 'edition_count') this.editionCount, @JsonKey(name: 'cover_i') this.coverI, @JsonKey(name: 'cover_edition_key') this.coverEditionKey,  List<String>? isbn,  List<String>? language, @JsonKey(name: 'number_of_pages_median') this.numberOfPagesMedian,  List<String>? subject, @JsonKey(name: 'ratings_average') this.ratingsAverage, @JsonKey(name: 'ratings_count') this.ratingsCount, @JsonKey(name: 'want_to_read_count') this.wantToReadCount, @JsonKey(name: 'currently_reading_count') this.currentlyReadingCount, @JsonKey(name: 'already_read_count') this.alreadyReadCount}): _authorKey = authorKey,_authorName = authorName,_isbn = isbn,_language = language,_subject = subject,super._();
+  const _BookModel({required this.id, required this.volumeInfo}): super._();
   factory _BookModel.fromJson(Map<String, dynamic> json) => _$BookModelFromJson(json);
 
-@override final  String key;
-@override final  String title;
-@override final  String? type;
-@override final  String? subtitle;
- final  List<String>? _authorKey;
-@override@JsonKey(name: 'author_key') List<String>? get authorKey {
-  final value = _authorKey;
-  if (value == null) return null;
-  if (_authorKey is EqualUnmodifiableListView) return _authorKey;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
- final  List<String>? _authorName;
-@override@JsonKey(name: 'author_name') List<String>? get authorName {
-  final value = _authorName;
-  if (value == null) return null;
-  if (_authorName is EqualUnmodifiableListView) return _authorName;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
-@override@JsonKey(name: 'first_publish_year') final  int? firstPublishYear;
-@override@JsonKey(name: 'edition_count') final  int? editionCount;
-@override@JsonKey(name: 'cover_i') final  int? coverI;
-@override@JsonKey(name: 'cover_edition_key') final  String? coverEditionKey;
- final  List<String>? _isbn;
-@override List<String>? get isbn {
-  final value = _isbn;
-  if (value == null) return null;
-  if (_isbn is EqualUnmodifiableListView) return _isbn;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
- final  List<String>? _language;
-@override List<String>? get language {
-  final value = _language;
-  if (value == null) return null;
-  if (_language is EqualUnmodifiableListView) return _language;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
-@override@JsonKey(name: 'number_of_pages_median') final  int? numberOfPagesMedian;
- final  List<String>? _subject;
-@override List<String>? get subject {
-  final value = _subject;
-  if (value == null) return null;
-  if (_subject is EqualUnmodifiableListView) return _subject;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
-@override@JsonKey(name: 'ratings_average') final  double? ratingsAverage;
-@override@JsonKey(name: 'ratings_count') final  int? ratingsCount;
-@override@JsonKey(name: 'want_to_read_count') final  int? wantToReadCount;
-@override@JsonKey(name: 'currently_reading_count') final  int? currentlyReadingCount;
-@override@JsonKey(name: 'already_read_count') final  int? alreadyReadCount;
+@override final  String id;
+@override final  VolumeInfoModel volumeInfo;
 
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
@@ -309,18 +244,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookModel&&(identical(other.key, key) || other.key == key)&&(identical(other.title, title) || other.title == title)&&(identical(other.type, type) || other.type == type)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&const DeepCollectionEquality().equals(other.authorKey, _authorKey)&&const DeepCollectionEquality().equals(other.authorName, _authorName)&&(identical(other.firstPublishYear, firstPublishYear) || other.firstPublishYear == firstPublishYear)&&(identical(other.editionCount, editionCount) || other.editionCount == editionCount)&&(identical(other.coverI, coverI) || other.coverI == coverI)&&(identical(other.coverEditionKey, coverEditionKey) || other.coverEditionKey == coverEditionKey)&&const DeepCollectionEquality().equals(other.isbn, _isbn)&&const DeepCollectionEquality().equals(other.language, _language)&&(identical(other.numberOfPagesMedian, numberOfPagesMedian) || other.numberOfPagesMedian == numberOfPagesMedian)&&const DeepCollectionEquality().equals(other.subject, _subject)&&(identical(other.ratingsAverage, ratingsAverage) || other.ratingsAverage == ratingsAverage)&&(identical(other.ratingsCount, ratingsCount) || other.ratingsCount == ratingsCount)&&(identical(other.wantToReadCount, wantToReadCount) || other.wantToReadCount == wantToReadCount)&&(identical(other.currentlyReadingCount, currentlyReadingCount) || other.currentlyReadingCount == currentlyReadingCount)&&(identical(other.alreadyReadCount, alreadyReadCount) || other.alreadyReadCount == alreadyReadCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookModel&&(identical(other.id, id) || other.id == id)&&(identical(other.volumeInfo, volumeInfo) || other.volumeInfo == volumeInfo));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,key,title,type,subtitle,const DeepCollectionEquality().hash(_authorKey),const DeepCollectionEquality().hash(_authorName),firstPublishYear,editionCount,coverI,coverEditionKey,const DeepCollectionEquality().hash(_isbn),const DeepCollectionEquality().hash(_language),numberOfPagesMedian,const DeepCollectionEquality().hash(_subject),ratingsAverage,ratingsCount,wantToReadCount,currentlyReadingCount,alreadyReadCount]);
+    return Object.hash(runtimeType,id,volumeInfo);
 }
 
 @override
 String toString() {
-    return 'BookModel(key: $key, title: $title, type: $type, subtitle: $subtitle, authorKey: $authorKey, authorName: $authorName, firstPublishYear: $firstPublishYear, editionCount: $editionCount, coverI: $coverI, coverEditionKey: $coverEditionKey, isbn: $isbn, language: $language, numberOfPagesMedian: $numberOfPagesMedian, subject: $subject, ratingsAverage: $ratingsAverage, ratingsCount: $ratingsCount, wantToReadCount: $wantToReadCount, currentlyReadingCount: $currentlyReadingCount, alreadyReadCount: $alreadyReadCount)';
+    return 'BookModel(id: $id, volumeInfo: $volumeInfo)';
 }
 
 
@@ -331,11 +266,11 @@ abstract mixin class _$BookModelCopyWith<$Res> implements $BookModelCopyWith<$Re
   factory _$BookModelCopyWith(_BookModel value, $Res Function(_BookModel) _then) = __$BookModelCopyWithImpl;
 @override @useResult
 $Res call({
- String key, String title, String? type, String? subtitle,@JsonKey(name: 'author_key') List<String>? authorKey,@JsonKey(name: 'author_name') List<String>? authorName,@JsonKey(name: 'first_publish_year') int? firstPublishYear,@JsonKey(name: 'edition_count') int? editionCount,@JsonKey(name: 'cover_i') int? coverI,@JsonKey(name: 'cover_edition_key') String? coverEditionKey, List<String>? isbn, List<String>? language,@JsonKey(name: 'number_of_pages_median') int? numberOfPagesMedian, List<String>? subject,@JsonKey(name: 'ratings_average') double? ratingsAverage,@JsonKey(name: 'ratings_count') int? ratingsCount,@JsonKey(name: 'want_to_read_count') int? wantToReadCount,@JsonKey(name: 'currently_reading_count') int? currentlyReadingCount,@JsonKey(name: 'already_read_count') int? alreadyReadCount
+ String id, VolumeInfoModel volumeInfo
 });
 
 
-
+@override $VolumeInfoModelCopyWith<$Res> get volumeInfo;
 
 }
 /// @nodoc
@@ -348,28 +283,633 @@ class __$BookModelCopyWithImpl<$Res>
 
 /// Create a copy of BookModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? key = null,Object? title = null,Object? type = freezed,Object? subtitle = freezed,Object? authorKey = freezed,Object? authorName = freezed,Object? firstPublishYear = freezed,Object? editionCount = freezed,Object? coverI = freezed,Object? coverEditionKey = freezed,Object? isbn = freezed,Object? language = freezed,Object? numberOfPagesMedian = freezed,Object? subject = freezed,Object? ratingsAverage = freezed,Object? ratingsCount = freezed,Object? wantToReadCount = freezed,Object? currentlyReadingCount = freezed,Object? alreadyReadCount = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? volumeInfo = null,}) {
   return _then(_BookModel(
-key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String?,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
-as String?,authorKey: freezed == authorKey ? _self._authorKey : authorKey // ignore: cast_nullable_to_non_nullable
-as List<String>?,authorName: freezed == authorName ? _self._authorName : authorName // ignore: cast_nullable_to_non_nullable
-as List<String>?,firstPublishYear: freezed == firstPublishYear ? _self.firstPublishYear : firstPublishYear // ignore: cast_nullable_to_non_nullable
-as int?,editionCount: freezed == editionCount ? _self.editionCount : editionCount // ignore: cast_nullable_to_non_nullable
-as int?,coverI: freezed == coverI ? _self.coverI : coverI // ignore: cast_nullable_to_non_nullable
-as int?,coverEditionKey: freezed == coverEditionKey ? _self.coverEditionKey : coverEditionKey // ignore: cast_nullable_to_non_nullable
-as String?,isbn: freezed == isbn ? _self._isbn : isbn // ignore: cast_nullable_to_non_nullable
-as List<String>?,language: freezed == language ? _self._language : language // ignore: cast_nullable_to_non_nullable
-as List<String>?,numberOfPagesMedian: freezed == numberOfPagesMedian ? _self.numberOfPagesMedian : numberOfPagesMedian // ignore: cast_nullable_to_non_nullable
-as int?,subject: freezed == subject ? _self._subject : subject // ignore: cast_nullable_to_non_nullable
-as List<String>?,ratingsAverage: freezed == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,volumeInfo: null == volumeInfo ? _self.volumeInfo : volumeInfo // ignore: cast_nullable_to_non_nullable
+as VolumeInfoModel,
+  ));
+}
+
+/// Create a copy of BookModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VolumeInfoModelCopyWith<$Res> get volumeInfo {
+  
+  return $VolumeInfoModelCopyWith<$Res>(_self.volumeInfo, (value) {
+    return _then(_self.copyWith(volumeInfo: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$VolumeInfoModel {
+
+ String get title; String? get subtitle; List<String>? get authors; String? get publisher; String? get publishedDate; String? get description; int? get pageCount; List<String>? get categories; double? get averageRating; int? get ratingsCount; ImageLinksModel? get imageLinks;
+/// Create a copy of VolumeInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$VolumeInfoModelCopyWith<VolumeInfoModel> get copyWith => _$VolumeInfoModelCopyWithImpl<VolumeInfoModel>(this as VolumeInfoModel, _$identity);
+
+  /// Serializes this VolumeInfoModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as VolumeInfoModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VolumeInfoModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&const DeepCollectionEquality().equals(other.authors, _this.authors)&&(identical(other.publisher, _this.publisher) || other.publisher == _this.publisher)&&(identical(other.publishedDate, _this.publishedDate) || other.publishedDate == _this.publishedDate)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.pageCount, _this.pageCount) || other.pageCount == _this.pageCount)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.averageRating, _this.averageRating) || other.averageRating == _this.averageRating)&&(identical(other.ratingsCount, _this.ratingsCount) || other.ratingsCount == _this.ratingsCount)&&(identical(other.imageLinks, _this.imageLinks) || other.imageLinks == _this.imageLinks));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as VolumeInfoModel;
+  return Object.hash(runtimeType,_this.title,_this.subtitle,const DeepCollectionEquality().hash(_this.authors),_this.publisher,_this.publishedDate,_this.description,_this.pageCount,const DeepCollectionEquality().hash(_this.categories),_this.averageRating,_this.ratingsCount,_this.imageLinks);
+}
+
+@override
+String toString() {
+  final _this = this as VolumeInfoModel;
+  return 'VolumeInfoModel(title: ${_this.title}, subtitle: ${_this.subtitle}, authors: ${_this.authors}, publisher: ${_this.publisher}, publishedDate: ${_this.publishedDate}, description: ${_this.description}, pageCount: ${_this.pageCount}, categories: ${_this.categories}, averageRating: ${_this.averageRating}, ratingsCount: ${_this.ratingsCount}, imageLinks: ${_this.imageLinks})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $VolumeInfoModelCopyWith<$Res>  {
+  factory $VolumeInfoModelCopyWith(VolumeInfoModel value, $Res Function(VolumeInfoModel) _then) = _$VolumeInfoModelCopyWithImpl;
+@useResult
+$Res call({
+ String title, String? subtitle, List<String>? authors, String? publisher, String? publishedDate, String? description, int? pageCount, List<String>? categories, double? averageRating, int? ratingsCount, ImageLinksModel? imageLinks
+});
+
+
+$ImageLinksModelCopyWith<$Res>? get imageLinks;
+
+}
+/// @nodoc
+class _$VolumeInfoModelCopyWithImpl<$Res>
+    implements $VolumeInfoModelCopyWith<$Res> {
+  _$VolumeInfoModelCopyWithImpl(this._self, this._then);
+
+  final VolumeInfoModel _self;
+  final $Res Function(VolumeInfoModel) _then;
+
+/// Create a copy of VolumeInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? subtitle = freezed,Object? authors = freezed,Object? publisher = freezed,Object? publishedDate = freezed,Object? description = freezed,Object? pageCount = freezed,Object? categories = freezed,Object? averageRating = freezed,Object? ratingsCount = freezed,Object? imageLinks = freezed,}) {
+  return _then(VolumeInfoModel(
+title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,authors: freezed == authors ? _self.authors : authors // ignore: cast_nullable_to_non_nullable
+as List<String>?,publisher: freezed == publisher ? _self.publisher : publisher // ignore: cast_nullable_to_non_nullable
+as String?,publishedDate: freezed == publishedDate ? _self.publishedDate : publishedDate // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,pageCount: freezed == pageCount ? _self.pageCount : pageCount // ignore: cast_nullable_to_non_nullable
+as int?,categories: freezed == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
+as List<String>?,averageRating: freezed == averageRating ? _self.averageRating : averageRating // ignore: cast_nullable_to_non_nullable
 as double?,ratingsCount: freezed == ratingsCount ? _self.ratingsCount : ratingsCount // ignore: cast_nullable_to_non_nullable
-as int?,wantToReadCount: freezed == wantToReadCount ? _self.wantToReadCount : wantToReadCount // ignore: cast_nullable_to_non_nullable
-as int?,currentlyReadingCount: freezed == currentlyReadingCount ? _self.currentlyReadingCount : currentlyReadingCount // ignore: cast_nullable_to_non_nullable
-as int?,alreadyReadCount: freezed == alreadyReadCount ? _self.alreadyReadCount : alreadyReadCount // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,imageLinks: freezed == imageLinks ? _self.imageLinks : imageLinks // ignore: cast_nullable_to_non_nullable
+as ImageLinksModel?,
+  ));
+}
+/// Create a copy of VolumeInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ImageLinksModelCopyWith<$Res>? get imageLinks {
+    if (_self.imageLinks == null) {
+    return null;
+  }
+
+  return $ImageLinksModelCopyWith<$Res>(_self.imageLinks!, (value) {
+    return _then(_self.copyWith(imageLinks: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [VolumeInfoModel].
+extension VolumeInfoModelPatterns on VolumeInfoModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _VolumeInfoModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _VolumeInfoModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _VolumeInfoModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _VolumeInfoModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _VolumeInfoModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _VolumeInfoModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String? subtitle,  List<String>? authors,  String? publisher,  String? publishedDate,  String? description,  int? pageCount,  List<String>? categories,  double? averageRating,  int? ratingsCount,  ImageLinksModel? imageLinks)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _VolumeInfoModel() when $default != null:
+return $default(_that.title,_that.subtitle,_that.authors,_that.publisher,_that.publishedDate,_that.description,_that.pageCount,_that.categories,_that.averageRating,_that.ratingsCount,_that.imageLinks);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String? subtitle,  List<String>? authors,  String? publisher,  String? publishedDate,  String? description,  int? pageCount,  List<String>? categories,  double? averageRating,  int? ratingsCount,  ImageLinksModel? imageLinks)  $default,) {final _that = this;
+switch (_that) {
+case _VolumeInfoModel():
+return $default(_that.title,_that.subtitle,_that.authors,_that.publisher,_that.publishedDate,_that.description,_that.pageCount,_that.categories,_that.averageRating,_that.ratingsCount,_that.imageLinks);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String? subtitle,  List<String>? authors,  String? publisher,  String? publishedDate,  String? description,  int? pageCount,  List<String>? categories,  double? averageRating,  int? ratingsCount,  ImageLinksModel? imageLinks)?  $default,) {final _that = this;
+switch (_that) {
+case _VolumeInfoModel() when $default != null:
+return $default(_that.title,_that.subtitle,_that.authors,_that.publisher,_that.publishedDate,_that.description,_that.pageCount,_that.categories,_that.averageRating,_that.ratingsCount,_that.imageLinks);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _VolumeInfoModel implements VolumeInfoModel {
+  const _VolumeInfoModel({required this.title, this.subtitle,  List<String>? authors, this.publisher, this.publishedDate, this.description, this.pageCount,  List<String>? categories, this.averageRating, this.ratingsCount, this.imageLinks}): _authors = authors,_categories = categories;
+  factory _VolumeInfoModel.fromJson(Map<String, dynamic> json) => _$VolumeInfoModelFromJson(json);
+
+@override final  String title;
+@override final  String? subtitle;
+ final  List<String>? _authors;
+@override List<String>? get authors {
+  final value = _authors;
+  if (value == null) return null;
+  if (_authors is EqualUnmodifiableListView) return _authors;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override final  String? publisher;
+@override final  String? publishedDate;
+@override final  String? description;
+@override final  int? pageCount;
+ final  List<String>? _categories;
+@override List<String>? get categories {
+  final value = _categories;
+  if (value == null) return null;
+  if (_categories is EqualUnmodifiableListView) return _categories;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override final  double? averageRating;
+@override final  int? ratingsCount;
+@override final  ImageLinksModel? imageLinks;
+
+/// Create a copy of VolumeInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$VolumeInfoModelCopyWith<_VolumeInfoModel> get copyWith => __$VolumeInfoModelCopyWithImpl<_VolumeInfoModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$VolumeInfoModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VolumeInfoModel&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&const DeepCollectionEquality().equals(other.authors, _authors)&&(identical(other.publisher, publisher) || other.publisher == publisher)&&(identical(other.publishedDate, publishedDate) || other.publishedDate == publishedDate)&&(identical(other.description, description) || other.description == description)&&(identical(other.pageCount, pageCount) || other.pageCount == pageCount)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.averageRating, averageRating) || other.averageRating == averageRating)&&(identical(other.ratingsCount, ratingsCount) || other.ratingsCount == ratingsCount)&&(identical(other.imageLinks, imageLinks) || other.imageLinks == imageLinks));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,title,subtitle,const DeepCollectionEquality().hash(_authors),publisher,publishedDate,description,pageCount,const DeepCollectionEquality().hash(_categories),averageRating,ratingsCount,imageLinks);
+}
+
+@override
+String toString() {
+    return 'VolumeInfoModel(title: $title, subtitle: $subtitle, authors: $authors, publisher: $publisher, publishedDate: $publishedDate, description: $description, pageCount: $pageCount, categories: $categories, averageRating: $averageRating, ratingsCount: $ratingsCount, imageLinks: $imageLinks)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$VolumeInfoModelCopyWith<$Res> implements $VolumeInfoModelCopyWith<$Res> {
+  factory _$VolumeInfoModelCopyWith(_VolumeInfoModel value, $Res Function(_VolumeInfoModel) _then) = __$VolumeInfoModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String title, String? subtitle, List<String>? authors, String? publisher, String? publishedDate, String? description, int? pageCount, List<String>? categories, double? averageRating, int? ratingsCount, ImageLinksModel? imageLinks
+});
+
+
+@override $ImageLinksModelCopyWith<$Res>? get imageLinks;
+
+}
+/// @nodoc
+class __$VolumeInfoModelCopyWithImpl<$Res>
+    implements _$VolumeInfoModelCopyWith<$Res> {
+  __$VolumeInfoModelCopyWithImpl(this._self, this._then);
+
+  final _VolumeInfoModel _self;
+  final $Res Function(_VolumeInfoModel) _then;
+
+/// Create a copy of VolumeInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? subtitle = freezed,Object? authors = freezed,Object? publisher = freezed,Object? publishedDate = freezed,Object? description = freezed,Object? pageCount = freezed,Object? categories = freezed,Object? averageRating = freezed,Object? ratingsCount = freezed,Object? imageLinks = freezed,}) {
+  return _then(_VolumeInfoModel(
+title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,authors: freezed == authors ? _self._authors : authors // ignore: cast_nullable_to_non_nullable
+as List<String>?,publisher: freezed == publisher ? _self.publisher : publisher // ignore: cast_nullable_to_non_nullable
+as String?,publishedDate: freezed == publishedDate ? _self.publishedDate : publishedDate // ignore: cast_nullable_to_non_nullable
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,pageCount: freezed == pageCount ? _self.pageCount : pageCount // ignore: cast_nullable_to_non_nullable
+as int?,categories: freezed == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as List<String>?,averageRating: freezed == averageRating ? _self.averageRating : averageRating // ignore: cast_nullable_to_non_nullable
+as double?,ratingsCount: freezed == ratingsCount ? _self.ratingsCount : ratingsCount // ignore: cast_nullable_to_non_nullable
+as int?,imageLinks: freezed == imageLinks ? _self.imageLinks : imageLinks // ignore: cast_nullable_to_non_nullable
+as ImageLinksModel?,
+  ));
+}
+
+/// Create a copy of VolumeInfoModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ImageLinksModelCopyWith<$Res>? get imageLinks {
+    if (_self.imageLinks == null) {
+    return null;
+  }
+
+  return $ImageLinksModelCopyWith<$Res>(_self.imageLinks!, (value) {
+    return _then(_self.copyWith(imageLinks: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$ImageLinksModel {
+
+ String? get smallThumbnail; String? get thumbnail;
+/// Create a copy of ImageLinksModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ImageLinksModelCopyWith<ImageLinksModel> get copyWith => _$ImageLinksModelCopyWithImpl<ImageLinksModel>(this as ImageLinksModel, _$identity);
+
+  /// Serializes this ImageLinksModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ImageLinksModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageLinksModel&&(identical(other.smallThumbnail, _this.smallThumbnail) || other.smallThumbnail == _this.smallThumbnail)&&(identical(other.thumbnail, _this.thumbnail) || other.thumbnail == _this.thumbnail));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ImageLinksModel;
+  return Object.hash(runtimeType,_this.smallThumbnail,_this.thumbnail);
+}
+
+@override
+String toString() {
+  final _this = this as ImageLinksModel;
+  return 'ImageLinksModel(smallThumbnail: ${_this.smallThumbnail}, thumbnail: ${_this.thumbnail})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ImageLinksModelCopyWith<$Res>  {
+  factory $ImageLinksModelCopyWith(ImageLinksModel value, $Res Function(ImageLinksModel) _then) = _$ImageLinksModelCopyWithImpl;
+@useResult
+$Res call({
+ String? smallThumbnail, String? thumbnail
+});
+
+
+
+
+}
+/// @nodoc
+class _$ImageLinksModelCopyWithImpl<$Res>
+    implements $ImageLinksModelCopyWith<$Res> {
+  _$ImageLinksModelCopyWithImpl(this._self, this._then);
+
+  final ImageLinksModel _self;
+  final $Res Function(ImageLinksModel) _then;
+
+/// Create a copy of ImageLinksModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? smallThumbnail = freezed,Object? thumbnail = freezed,}) {
+  return _then(ImageLinksModel(
+smallThumbnail: freezed == smallThumbnail ? _self.smallThumbnail : smallThumbnail // ignore: cast_nullable_to_non_nullable
+as String?,thumbnail: freezed == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ImageLinksModel].
+extension ImageLinksModelPatterns on ImageLinksModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ImageLinksModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ImageLinksModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ImageLinksModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _ImageLinksModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ImageLinksModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ImageLinksModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? smallThumbnail,  String? thumbnail)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ImageLinksModel() when $default != null:
+return $default(_that.smallThumbnail,_that.thumbnail);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? smallThumbnail,  String? thumbnail)  $default,) {final _that = this;
+switch (_that) {
+case _ImageLinksModel():
+return $default(_that.smallThumbnail,_that.thumbnail);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? smallThumbnail,  String? thumbnail)?  $default,) {final _that = this;
+switch (_that) {
+case _ImageLinksModel() when $default != null:
+return $default(_that.smallThumbnail,_that.thumbnail);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ImageLinksModel implements ImageLinksModel {
+  const _ImageLinksModel({this.smallThumbnail, this.thumbnail});
+  factory _ImageLinksModel.fromJson(Map<String, dynamic> json) => _$ImageLinksModelFromJson(json);
+
+@override final  String? smallThumbnail;
+@override final  String? thumbnail;
+
+/// Create a copy of ImageLinksModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ImageLinksModelCopyWith<_ImageLinksModel> get copyWith => __$ImageLinksModelCopyWithImpl<_ImageLinksModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ImageLinksModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageLinksModel&&(identical(other.smallThumbnail, smallThumbnail) || other.smallThumbnail == smallThumbnail)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,smallThumbnail,thumbnail);
+}
+
+@override
+String toString() {
+    return 'ImageLinksModel(smallThumbnail: $smallThumbnail, thumbnail: $thumbnail)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ImageLinksModelCopyWith<$Res> implements $ImageLinksModelCopyWith<$Res> {
+  factory _$ImageLinksModelCopyWith(_ImageLinksModel value, $Res Function(_ImageLinksModel) _then) = __$ImageLinksModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String? smallThumbnail, String? thumbnail
+});
+
+
+
+
+}
+/// @nodoc
+class __$ImageLinksModelCopyWithImpl<$Res>
+    implements _$ImageLinksModelCopyWith<$Res> {
+  __$ImageLinksModelCopyWithImpl(this._self, this._then);
+
+  final _ImageLinksModel _self;
+  final $Res Function(_ImageLinksModel) _then;
+
+/// Create a copy of ImageLinksModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? smallThumbnail = freezed,Object? thumbnail = freezed,}) {
+  return _then(_ImageLinksModel(
+smallThumbnail: freezed == smallThumbnail ? _self.smallThumbnail : smallThumbnail // ignore: cast_nullable_to_non_nullable
+as String?,thumbnail: freezed == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

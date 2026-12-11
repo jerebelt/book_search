@@ -1,64 +1,69 @@
-import 'package:book_search/core/util/constants.dart';
+import 'package:book_search/util/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
-class Categories extends StatefulWidget {
-  const new({super.key});
+class CategoriesFilter<T extends Enum> extends StatefulWidget {
+  final List<T> values;
+  final String Function(T) labelBuilder;
+  final ValueChanged<T>? onValueChanged;
+  final List<T> initialCategories;
+
+  const CategoriesFilter({
+    super.key,
+    required this.values,
+    required this.labelBuilder,
+    this.onValueChanged,
+    this.initialCategories = const [],
+  });
 
   @override
-  State<Categories> createState() => _CategoriesState();
+  State<CategoriesFilter<T>> createState() => _CategoriesFilterState<T>();
 }
 
-class _CategoriesState extends State<Categories> {
-  List<String> categories = [
-    "Terror",
-    "Romance",
-    "Scifi",
-    "Bio",
-    "Fantasy",
-    "Novels",
-  ];
+class _CategoriesFilterState<T extends Enum>
+    extends State<CategoriesFilter<T>> {
+  late Set<T> selectedCategories;
 
-  int selectedIndex = 0;
+  @override
+  void initState() {
+    super.initState();
+    selectedCategories = widget.initialCategories.toSet();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: kDefaultPadding),
+      padding: EdgeInsets.symmetric(vertical: kDefaultPadding / 2),
       child: SizedBox(
-        height: 27,
-        child: ListView.builder(
+        height: 40,
+        child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          itemCount: categories.length,
-          itemBuilder: (context, index) => buildCategory(index),
-        ),
-      ),
-    );
-  }
+          padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
+          itemCount: widget.values.length,
+          separatorBuilder: (context, index) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            final category = widget.values[index];
+            final label = widget.labelBuilder(category);
+            final isSelected = selectedCategories.contains(category);
 
-  Widget buildCategory(int index) {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedIndex = index;
-        });
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
-        child: Column(
-          children: [
-            Text(
-              categories[index],
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: selectedIndex == index ? kTextColor : kTextLightColor,
+            return FilterChip(
+              label: Text(label[0].toUpperCase() + label.substring(1)),
+              selected: isSelected,
+              onSelected: (selected) {
+                setState(() {
+                  if (selected) {
+                    selectedCategories.add(category);
+                  } else {
+                    selectedCategories.remove(category);
+                  }
+                });
+                widget.onValueChanged?.call(category);
+              },
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: BorderSide.none,
               ),
-            ),
-            Container(
-              margin: EdgeInsets.only(top: kDefaultPadding / 4),
-              height: 2,
-              width: 30,
-              color: selectedIndex == index ? Colors.black : Colors.transparent,
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
