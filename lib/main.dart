@@ -1,5 +1,4 @@
 import 'package:book_search/core/presentation/cubit/user_cubit.dart';
-import 'package:book_search/features/books_search/presentation/bloc/books_view_bloc.dart';
 import 'package:book_search/theme/theme.dart';
 import 'package:book_search/theme/util_font.dart';
 import 'package:book_search/injection/injector.dart';
@@ -51,10 +50,6 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider<UserCubit>(
           create: (context) => UserCubit()..loadSavedBooks(),
-        ),
-        BlocProvider<BooksViewBloc>(
-          create: (context) =>
-              BooksViewBloc()..add(const BooksQueryChanged('')),
         ),
       ],
       child: MaterialApp(
