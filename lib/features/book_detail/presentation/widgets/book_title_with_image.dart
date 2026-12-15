@@ -1,5 +1,5 @@
 import 'package:book_search/core/presentation/widgets/cover_image.dart';
-import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 import 'package:book_search/util/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,7 +63,6 @@ class BookTitleWithImage extends StatelessWidget {
           flex: 1,
           child: CoverImage(heroTag: book.id, imageUrl: book.coverUrl),
         ),
-        // ),
       ],
     );
   }

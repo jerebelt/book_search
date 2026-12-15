@@ -1,6 +1,9 @@
+import 'package:book_search/core/presentation/cubit/user_cubit.dart';
+import 'package:book_search/core/presentation/cubit/user_state.dart';
 import 'package:book_search/util/constants.dart';
 import 'package:book_search/features/book_detail/presentation/widgets/book_title_with_image.dart';
-import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookSliverHeader extends StatelessWidget {
@@ -76,6 +79,31 @@ class BookSliverHeader extends StatelessWidget {
           ),
         ),
       ),
+      actions: [
+        BlocSelector<UserCubit, UserState, bool>(
+          selector: (state) => state.isFavorite(book.id),
+          builder: (context, isFavorite) {
+            return IconButton(
+              onPressed: () => context.read<UserCubit>().toggleFavorite(book),
+              icon: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                transitionBuilder: (child, anim) =>
+                    ScaleTransition(scale: anim, child: child),
+                child: Icon(
+                  isFavorite
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  key: ValueKey(isFavorite),
+                  color: isFavorite
+                      ? Colors.redAccent
+                      : theme.colorScheme.onPrimary,
+                ),
+              ),
+            );
+          },
+        ),
+        const SizedBox(width: 8),
+      ],
     );
   }
 }

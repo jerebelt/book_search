@@ -40,10 +40,20 @@ class DioClient {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
   }) async {
+    final sanitizedParams = queryParameters != null
+        ? Map<String, dynamic>.from(queryParameters)
+        : null;
+
+    if (sanitizedParams != null && sanitizedParams.containsKey('q')) {
+      final qValue = sanitizedParams['q'];
+      if (qValue == null || (qValue is String && qValue.trim().isEmpty)) {
+        sanitizedParams['q'] = "''";
+      }
+    }
     try {
       final response = await _dio.get<T>(
         path,
-        queryParameters: queryParameters,
+        queryParameters: sanitizedParams,
         cancelToken: cancelToken,
       );
 

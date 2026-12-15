@@ -1,5 +1,5 @@
 import 'package:book_search/util/constants.dart';
-import 'package:book_search/features/books_home/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LabelsHeader extends StatelessWidget {
@@ -45,16 +45,6 @@ class LabelsHeader extends StatelessWidget {
                   ),
               ],
             ),
-            // SizedBox(height: kDefaultPadding / 2),
-            // book.rating != 0
-            //     ? Text(
-            //         'Rating: ${book.rating}',
-            //         style: theme.textTheme.titleMedium!.copyWith(
-            //           color: theme.colorScheme.onSecondaryContainer,
-            //           fontWeight: FontWeight.bold,
-            //         ),
-            //       )
-            //     : const SizedBox.shrink(),
           ],
         ),
       ),
