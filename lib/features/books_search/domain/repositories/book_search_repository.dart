@@ -1,9 +1,11 @@
-import 'package:book_search/features/books_search/domain/entities/book.dart';
+import 'package:book_search/core/domain/entities/book.dart';
+import 'package:book_search/core/domain/failures/failure.dart';
+import 'package:dartz/dartz.dart';
 
 abstract class BookSearchRepository {
-  Future<List<Book>> getBooks({
+  Future<Either<Failure, List<Book>>> getBooks({
     String? query,
     int? pageNumber,
-    String? category,
+    List<CategoriesEnum>? categories,
   });
 }

@@ -1,42 +1,31 @@
-import 'package:book_search/features/books_search/domain/entities/book.dart';
-import 'package:book_search/core/util/constants.dart';
-import 'package:book_search/features/book_detail/presentation/widgets/body.dart';
+import 'package:book_search/features/book_detail/presentation/widgets/details.dart';
+import 'package:book_search/core/domain/entities/book.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DetailsScreen extends StatelessWidget {
-  const new({super.key, required this.book, required this.color});
+  const DetailsScreen({super.key, required this.book});
 
   final Book book;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: color,
-      appBar: buildAppbar(context),
-      body: Body(book: book, color: color),
+      backgroundColor: theme.colorScheme.surface,
+      body: Details(book: book),
     );
   }
 
   AppBar buildAppbar(BuildContext context) {
+    final theme = Theme.of(context);
+
     return AppBar(
-      backgroundColor: color,
+      backgroundColor: theme.colorScheme.primary,
       elevation: 0,
       leading: IconButton(
         onPressed: () => Navigator.pop(context),
-        icon: Icon(Icons.arrow_back, color: Colors.white),
+        icon: Icon(Icons.arrow_back, color: theme.colorScheme.onPrimary),
       ),
-      actions: [
-        IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.search, color: Colors.white),
-        ),
-        IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.shopping_cart, color: Colors.white),
-        ),
-        SizedBox(width: kDefaultPadding / 2),
-      ],
     );
   }
 }

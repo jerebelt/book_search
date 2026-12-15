@@ -7,54 +7,61 @@ part of 'book_model.dart';
 // **************************************************************************
 
 _BookModel _$BookModelFromJson(Map<String, dynamic> json) => _BookModel(
-  key: json['key'] as String,
-  title: json['title'] as String,
-  type: json['type'] as String?,
-  subtitle: json['subtitle'] as String?,
-  authorKey: (json['author_key'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
-  authorName: (json['author_name'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
-  firstPublishYear: (json['first_publish_year'] as num?)?.toInt(),
-  editionCount: (json['edition_count'] as num?)?.toInt(),
-  coverI: (json['cover_i'] as num?)?.toInt(),
-  coverEditionKey: json['cover_edition_key'] as String?,
-  isbn: (json['isbn'] as List<dynamic>?)?.map((e) => e as String).toList(),
-  language: (json['language'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
-  numberOfPagesMedian: (json['number_of_pages_median'] as num?)?.toInt(),
-  subject: (json['subject'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
-  ratingsAverage: (json['ratings_average'] as num?)?.toDouble(),
-  ratingsCount: (json['ratings_count'] as num?)?.toInt(),
-  wantToReadCount: (json['want_to_read_count'] as num?)?.toInt(),
-  currentlyReadingCount: (json['currently_reading_count'] as num?)?.toInt(),
-  alreadyReadCount: (json['already_read_count'] as num?)?.toInt(),
+  id: json['id'] as String,
+  volumeInfo: VolumeInfoModel.fromJson(
+    json['volumeInfo'] as Map<String, dynamic>,
+  ),
 );
 
 Map<String, dynamic> _$BookModelToJson(_BookModel instance) =>
+    <String, dynamic>{'id': instance.id, 'volumeInfo': instance.volumeInfo};
+
+_VolumeInfoModel _$VolumeInfoModelFromJson(Map<String, dynamic> json) =>
+    _VolumeInfoModel(
+      title: json['title'] as String,
+      subtitle: json['subtitle'] as String?,
+      authors: (json['authors'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      publisher: json['publisher'] as String?,
+      publishedDate: json['publishedDate'] as String?,
+      description: json['description'] as String?,
+      pageCount: (json['pageCount'] as num?)?.toInt(),
+      categories: (json['categories'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      averageRating: (json['averageRating'] as num?)?.toDouble(),
+      ratingsCount: (json['ratingsCount'] as num?)?.toInt(),
+      imageLinks: json['imageLinks'] == null
+          ? null
+          : ImageLinksModel.fromJson(
+              json['imageLinks'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$VolumeInfoModelToJson(_VolumeInfoModel instance) =>
     <String, dynamic>{
-      'key': instance.key,
       'title': instance.title,
-      'type': instance.type,
       'subtitle': instance.subtitle,
-      'author_key': instance.authorKey,
-      'author_name': instance.authorName,
-      'first_publish_year': instance.firstPublishYear,
-      'edition_count': instance.editionCount,
-      'cover_i': instance.coverI,
-      'cover_edition_key': instance.coverEditionKey,
-      'isbn': instance.isbn,
-      'language': instance.language,
-      'number_of_pages_median': instance.numberOfPagesMedian,
-      'subject': instance.subject,
-      'ratings_average': instance.ratingsAverage,
-      'ratings_count': instance.ratingsCount,
-      'want_to_read_count': instance.wantToReadCount,
-      'currently_reading_count': instance.currentlyReadingCount,
-      'already_read_count': instance.alreadyReadCount,
+      'authors': instance.authors,
+      'publisher': instance.publisher,
+      'publishedDate': instance.publishedDate,
+      'description': instance.description,
+      'pageCount': instance.pageCount,
+      'categories': instance.categories,
+      'averageRating': instance.averageRating,
+      'ratingsCount': instance.ratingsCount,
+      'imageLinks': instance.imageLinks,
+    };
+
+_ImageLinksModel _$ImageLinksModelFromJson(Map<String, dynamic> json) =>
+    _ImageLinksModel(
+      smallThumbnail: json['smallThumbnail'] as String?,
+      thumbnail: json['thumbnail'] as String?,
+    );
+
+Map<String, dynamic> _$ImageLinksModelToJson(_ImageLinksModel instance) =>
+    <String, dynamic>{
+      'smallThumbnail': instance.smallThumbnail,
+      'thumbnail': instance.thumbnail,
     };
