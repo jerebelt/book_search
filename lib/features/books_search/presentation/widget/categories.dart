@@ -26,7 +26,7 @@ class _CategoriesFilterState<T extends Enum>
   @override
   void initState() {
     super.initState();
-    selectedCategories = widget.initialCategories.toSet();
+    selectedCategories = <T>{...widget.initialCategories};
   }
 
   @override

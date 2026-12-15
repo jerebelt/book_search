@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:book_search/injection/injector.dart';
-import 'package:book_search/network/network_exceptions.dart';
 import 'package:book_search/core/domain/entities/book.dart';
-import 'package:book_search/features/books_search/domain/repositories/book_search_repository.dart';
+import 'package:book_search/features/books_search/domain/usecases/search_books.dart';
 import 'package:equatable/equatable.dart';
 
 import 'package:bloc/bloc.dart';
@@ -27,9 +25,7 @@ EventTransformer<E> _debounceRestartable<E>(Duration duration) {
 }
 
 class BooksViewBloc extends Bloc<BooksViewEvent, BooksViewState> {
-  final BookSearchRepository _bookRepository = getIt<BookSearchRepository>();
-
-  BooksViewBloc() : super(const BooksViewState()) {
+  BooksViewBloc(this._searchBooks) : super(const BooksViewState()) {
     on<BooksQueryChanged>(
       _onQueryChanged,
       transformer: _debounceRestartable(const Duration(milliseconds: 500)),
@@ -42,6 +38,8 @@ class BooksViewBloc extends Bloc<BooksViewEvent, BooksViewState> {
       transformer: _throttleDroppable(const Duration(milliseconds: 100)),
     );
   }
+
+  final SearchBooksUseCase _searchBooks;
 
   Future<void> _onQueryChanged(
     BooksQueryChanged event,
@@ -106,39 +104,29 @@ class BooksViewBloc extends Bloc<BooksViewEvent, BooksViewState> {
     required int page,
     required bool isNextPage,
   }) async {
-    try {
-      final catagoriesParam = state.selectedCategories
-          .map((c) => c.name.toLowerCase())
-          .toList();
-
-      final newBooks = await _bookRepository.getBooks(
+    final result = await _searchBooks(
+      SearchBooksParams(
         query: state.query,
-        categories: catagoriesParam,
+        categories: state.selectedCategories.toList(),
         pageNumber: page,
-      );
+      ),
+    );
 
-      emit(
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          status: BooksViewStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (newBooks) => emit(
         state.copyWith(
           status: BooksViewStatus.success,
           books: isNextPage ? [...state.books, ...newBooks] : newBooks,
           pageNumber: page,
           hasReachedMax: newBooks.isEmpty,
         ),
-      );
-    } on NetworkException catch (e) {
-      emit(
-        state.copyWith(
-          status: BooksViewStatus.failure,
-          errorMessage: e.message,
-        ),
-      );
-    } catch (_) {
-      emit(
-        state.copyWith(
-          status: BooksViewStatus.failure,
-          errorMessage: 'Ocurrió un error inesperado al cargar los libros',
-        ),
-      );
-    }
+      ),
+    );
   }
 }

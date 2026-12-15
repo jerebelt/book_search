@@ -3,9 +3,11 @@ import 'package:book_search/core/presentation/cubit/user_cubit.dart';
 import 'package:book_search/core/presentation/cubit/user_state.dart';
 import 'package:book_search/features/book_detail/presentation/screens/details_screen.dart';
 import 'package:book_search/features/books_search/presentation/bloc/books_view_bloc.dart';
+import 'package:book_search/features/books_search/domain/usecases/search_books.dart';
 import 'package:book_search/features/books_search/presentation/widget/book_search_bar.dart';
 import 'package:book_search/features/books_search/presentation/widget/categories.dart';
 import 'package:book_search/features/books_search/presentation/widget/item_card.dart';
+import 'package:book_search/injection/injector.dart';
 import 'package:book_search/util/constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,8 +18,22 @@ class BooksSearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => BooksViewBloc()..add(const BooksQueryChanged('')),
-      child: const _BooksSearchView(),
+      create: (context) =>
+          BooksViewBloc(getIt<SearchBooksUseCase>())
+            ..add(const BooksQueryChanged('')),
+      child: BlocListener<UserCubit, UserState>(
+        listenWhen: (previous, current) =>
+            current.status == UserStatus.failure &&
+            previous.status != current.status,
+        listener: (context, state) {
+          final errorMessage = state.errorMessage;
+          if (errorMessage == null) return;
+
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(errorMessage)));
+        },
+        child: const _BooksSearchView(),
+      ),
     );
   }
 }
@@ -194,9 +210,17 @@ class _BooksResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<UserCubit, UserState, List<Book>>(
-      selector: (state) => state.savedBooks,
-      builder: (context, savedBooks) {
+    return BlocSelector<
+      UserCubit,
+      UserState,
+      ({List<Book> books, UserStatus status, String? errorMessage})
+    >(
+      selector: (state) => (
+        books: state.savedBooks,
+        status: state.status,
+        errorMessage: state.errorMessage,
+      ),
+      builder: (context, favoriteState) {
         return BlocSelector<
           BooksViewBloc,
           BooksViewState,
@@ -211,7 +235,7 @@ class _BooksResults extends StatelessWidget {
             return _BooksResultsContent(
               showOnlyFavorites: showOnlyFavorites,
               scrollController: scrollController,
-              savedBooks: savedBooks,
+              favoriteState: favoriteState,
               searchResults: searchResults,
             );
           },
@@ -225,19 +249,20 @@ class _BooksResultsContent extends StatelessWidget {
   const _BooksResultsContent({
     required this.showOnlyFavorites,
     required this.scrollController,
-    required this.savedBooks,
+    required this.favoriteState,
     required this.searchResults,
   });
 
   final bool showOnlyFavorites;
   final ScrollController scrollController;
-  final List<Book> savedBooks;
+  final ({List<Book> books, UserStatus status, String? errorMessage})
+  favoriteState;
   final ({List<Book> books, BooksViewStatus status, String? errorMessage})
   searchResults;
 
   @override
   Widget build(BuildContext context) {
-    final books = showOnlyFavorites ? savedBooks : searchResults.books;
+    final books = showOnlyFavorites ? favoriteState.books : searchResults.books;
 
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 250),
@@ -255,6 +280,7 @@ class _BooksResultsContent extends StatelessWidget {
       child: _BooksResultState(
         showOnlyFavorites: showOnlyFavorites,
         books: books,
+        favoriteState: favoriteState,
         searchResults: searchResults,
         scrollController: scrollController,
       ),
@@ -266,23 +292,38 @@ class _BooksResultState extends StatelessWidget {
   const _BooksResultState({
     required this.showOnlyFavorites,
     required this.books,
+    required this.favoriteState,
     required this.searchResults,
     required this.scrollController,
   });
 
   final bool showOnlyFavorites;
   final List<Book> books;
+  final ({List<Book> books, UserStatus status, String? errorMessage})
+  favoriteState;
   final ({List<Book> books, BooksViewStatus status, String? errorMessage})
   searchResults;
   final ScrollController scrollController;
 
   @override
   Widget build(BuildContext context) {
-    final isLoading =
+    final isLoadingFavorites =
+        showOnlyFavorites &&
+        (favoriteState.status == UserStatus.initial ||
+            favoriteState.status == UserStatus.loading);
+    final isLoadingSearchResults =
         !showOnlyFavorites &&
         (searchResults.status == BooksViewStatus.initial ||
             searchResults.status == BooksViewStatus.loading);
-    final hasNoFavorites = showOnlyFavorites && books.isEmpty;
+    final isLoading = isLoadingFavorites || isLoadingSearchResults;
+    final hasFavoriteError =
+        showOnlyFavorites &&
+        favoriteState.status == UserStatus.failure &&
+        books.isEmpty;
+    final hasNoFavorites =
+        showOnlyFavorites &&
+        favoriteState.status == UserStatus.success &&
+        books.isEmpty;
     final hasNoSearchResults =
         !showOnlyFavorites &&
         searchResults.status == BooksViewStatus.success &&
@@ -306,6 +347,15 @@ class _BooksResultState extends StatelessWidget {
           icon: Icons.favorite_border,
           title: 'Todavía no tenés libros favoritos',
           message: 'Guarda los libros que te gusten para encontrarlos aquí.',
+        ),
+      );
+    }
+
+    if (hasFavoriteError) {
+      return Center(
+        key: const ValueKey('favorites_error'),
+        child: Text(
+          favoriteState.errorMessage ?? 'No se pudieron cargar tus favoritos.',
         ),
       );
     }

@@ -3,12 +3,19 @@ import 'package:equatable/equatable.dart';
 enum CategoriesEnum {
   fiction,
   fantasy,
-  scifi,
-  horror,
+  scienceFiction,
+  mystery,
   thriller,
   romance,
+  horror,
   biography,
-  history;
+  history,
+  philosophy,
+  psychology,
+  selfHelp,
+  business,
+  art,
+  poetry;
 
   String get displayName {
     switch (this) {
@@ -16,39 +23,32 @@ enum CategoriesEnum {
         return 'Ficción';
       case CategoriesEnum.fantasy:
         return 'Fantasía';
-      case CategoriesEnum.scifi:
+      case CategoriesEnum.scienceFiction:
         return 'Ciencia Ficción';
-      case CategoriesEnum.horror:
-        return 'Terror';
+      case CategoriesEnum.mystery:
+        return 'Misterio';
       case CategoriesEnum.thriller:
         return 'Suspenso';
       case CategoriesEnum.romance:
         return 'Romance';
+      case CategoriesEnum.horror:
+        return 'Terror';
       case CategoriesEnum.biography:
-        return 'Biografías';
+        return 'Biografía';
       case CategoriesEnum.history:
         return 'Historia';
-    }
-  }
-
-  String get apiSubject {
-    switch (this) {
-      case CategoriesEnum.fiction:
-        return 'fiction';
-      case CategoriesEnum.fantasy:
-        return 'fantasy';
-      case CategoriesEnum.scifi:
-        return '"science fiction"';
-      case CategoriesEnum.horror:
-        return 'horror';
-      case CategoriesEnum.thriller:
-        return 'thrillers';
-      case CategoriesEnum.romance:
-        return 'romance';
-      case CategoriesEnum.biography:
-        return '"biography & autobiography"';
-      case CategoriesEnum.history:
-        return 'history';
+      case CategoriesEnum.philosophy:
+        return 'Filosofía';
+      case CategoriesEnum.psychology:
+        return 'Psicología';
+      case CategoriesEnum.selfHelp:
+        return 'Desarrollo Personal';
+      case CategoriesEnum.business:
+        return 'Negocios';
+      case CategoriesEnum.art:
+        return 'Arte';
+      case CategoriesEnum.poetry:
+        return 'Poesía';
     }
   }
 }

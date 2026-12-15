@@ -13,8 +13,7 @@ class NoInternetException extends NetworkException {
 }
 
 class ServerException extends NetworkException {
-  ServerException({super.message = 'Error en el servidor', int? statusCode})
-    : super(statusCode: statusCode);
+  ServerException({super.message = 'Error en el servidor', super.statusCode});
 }
 
 class UnauthorizedException extends NetworkException {

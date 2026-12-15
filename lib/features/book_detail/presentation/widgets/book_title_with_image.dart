@@ -63,7 +63,6 @@ class BookTitleWithImage extends StatelessWidget {
           flex: 1,
           child: CoverImage(heroTag: book.id, imageUrl: book.coverUrl),
         ),
-        // ),
       ],
     );
   }

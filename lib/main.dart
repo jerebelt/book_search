@@ -1,4 +1,6 @@
 import 'package:book_search/core/presentation/cubit/user_cubit.dart';
+import 'package:book_search/core/domain/usecases/get_favorite_books.dart';
+import 'package:book_search/core/domain/usecases/toggle_favorite.dart';
 import 'package:book_search/theme/theme.dart';
 import 'package:book_search/theme/util_font.dart';
 import 'package:book_search/injection/injector.dart';
@@ -12,27 +14,7 @@ void main() async {
 
   Bloc.observer = AppBlocObserver();
 
-  // ErrorWidget.builder = (FlutterErrorDetails details) {
-  //   return Material(
-  //     color: Colors.red.shade900,
-  //     child: SafeArea(
-  //       child: Padding(
-  //         padding: const EdgeInsets.all(16),
-  //         child: SingleChildScrollView(
-  //           child: Text(
-  //             'ERROR EN RELEASE:\n\n${details.exceptionAsString()}',
-  //             style: const TextStyle(color: Colors.white, fontSize: 14),
-  //           ),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // };
-  try {
-    await setupDependencies();
-  } catch (e, stack) {
-    debugPrint('Error en inicialización: $e\n$stack');
-  }
+  await setupDependencies();
   runApp(const MyApp());
 }
 
@@ -41,23 +23,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final brightness = View.of(context).platformDispatcher.platformBrightness;
-
-    TextTheme textTheme = createTextTheme(context, "Aleo", "Aleo");
-    MaterialTheme theme = MaterialTheme(textTheme);
+    final textTheme = createTextTheme(context, "Aleo", "Aleo");
+    final theme = MaterialTheme(textTheme);
 
     return MultiBlocProvider(
       providers: [
         BlocProvider<UserCubit>(
-          create: (context) => UserCubit()..loadSavedBooks(),
+          create: (context) => UserCubit(
+            getIt<GetFavoriteBooksUseCase>(),
+            getIt<ToggleFavoriteUseCase>(),
+          )..loadSavedBooks(),
         ),
       ],
       child: MaterialApp(
-        // TODO Fix theme, dark doesn't change the text scheme color
-        // theme: brightness == Brightness.light ? theme.light() : theme.dark(),
         theme: theme.light(),
         debugShowCheckedModeBanner: false,
-        title: 'Book Search Demo',
+        title: 'Book Search',
         home: const BooksSearchScreen(),
       ),
     );
