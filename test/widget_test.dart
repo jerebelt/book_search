@@ -1,6 +1,5 @@
 import 'package:book_search/injection/injector.dart';
 import 'package:book_search/main.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,7 +8,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     FlutterSecureStorage.setMockInitialValues({});
     await getIt.reset();
-    await setupDependencies();
+    await setupDependencies(apiKeyOverride: 'test_api_key');
   });
 
   testWidgets('App renders main exploration screen', (
