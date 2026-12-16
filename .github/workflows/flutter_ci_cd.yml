@@ -139,7 +139,6 @@ jobs:
       - name: Create .env from GitHub Secrets
         run: echo "GOOGLE_API_KEY=${{ secrets.GOOGLE_API_KEY }}" > .env
 
-      # ✅ Compila la PWA ajustando automáticamente el base-href al nombre de tu repo
       - name: Build Web PWA
         run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
 
