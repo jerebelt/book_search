@@ -116,7 +116,6 @@ jobs:
   deploy_web_pwa:
     name: Deploy Web PWA to GitHub Pages
     needs: build_and_test
-    # ✅ Corre en push a master Y también si lo disparas manual en master
     if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
@@ -148,7 +147,7 @@ jobs:
         run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
 
       - name: Upload artifact for GitHub Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: build/web
 
