@@ -17,12 +17,16 @@ final GetIt getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
   await dotenv.load();
-  final googleApiKey = dotenv.env['GOOGLE_API_KEY'];
+  var googleApiKey = const String.fromEnvironment('GOOGLE_API_KEY');
 
-  if (googleApiKey == null || googleApiKey.isEmpty) {
-    throw StateError('GOOGLE_API_KEY is missing from the .env file.');
+  if (googleApiKey.isEmpty) {
+    await dotenv.load();
+    googleApiKey = dotenv.env['GOOGLE_API_KEY'] ?? '';
   }
 
+  if (googleApiKey.isEmpty) {
+    throw StateError('GOOGLE_API_KEY is missing from --dart-define and .env.');
+  }
   getIt.registerLazySingleton<FlutterSecureStorage>(
     () => const FlutterSecureStorage(
       // aOptions: AndroidOptions(encryptedSharedPreferences: true),
