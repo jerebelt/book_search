@@ -106,3 +106,4 @@ lib/
 ├── network/              # HTTP client and network error handling
 └── theme/                # App theme
 ```
+
