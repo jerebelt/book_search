@@ -3,10 +3,10 @@ name: Flutter CI/CD
 on:
   workflow_dispatch:
   push:
-    branches: [main, dev]
+    branches: [master, dev]
     tags: ['v*']
   pull_request:
-    branches: [main, dev]
+    branches: [master, dev]
 
 jobs:
   build_and_test:
