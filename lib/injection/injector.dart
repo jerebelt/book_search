@@ -20,9 +20,7 @@ Future<void> setupDependencies() async {
   final googleApiKey = dotenv.env['GOOGLE_API_KEY'];
 
   if (googleApiKey == null || googleApiKey.isEmpty) {
-    throw StateError(
-      'GOOGLE_API_KEY is missing from the .env file.',
-    );
+    throw StateError('GOOGLE_API_KEY is missing from the .env file.');
   }
 
   getIt.registerLazySingleton<FlutterSecureStorage>(
@@ -33,10 +31,8 @@ Future<void> setupDependencies() async {
 
   // Network
   getIt.registerLazySingleton<DioClient>(
-    () => DioClient(
-      baseUrl: 'https://www.googleapis.com',
-      apiKey: googleApiKey,
-    ),
+    () =>
+        DioClient(baseUrl: 'https://www.googleapis.com', apiKey: googleApiKey),
   );
 
   // Datasources
