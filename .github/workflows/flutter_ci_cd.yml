@@ -33,7 +33,7 @@ jobs:
         run: flutter analyze
 
       - name: Run tests
-        run: flutter test
+        run: flutter test --dart-define=GOOGLE_API_KEY=dummy_test_key
 
   release_apk:
     name: Build & Release APK
