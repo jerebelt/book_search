@@ -9,6 +9,7 @@ import 'package:book_search/features/books_search/data/repositories/book_search_
 import 'package:book_search/features/books_search/data/services/google_books_remote_service.dart';
 import 'package:book_search/features/books_search/domain/repositories/book_search_repository.dart';
 import 'package:book_search/features/books_search/domain/usecases/search_books.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -16,17 +17,17 @@ import 'package:get_it/get_it.dart';
 final GetIt getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
-  await dotenv.load();
   var googleApiKey = const String.fromEnvironment('GOOGLE_API_KEY');
 
-  if (googleApiKey.isEmpty) {
+  if (googleApiKey.isEmpty && !kIsWeb) {
     await dotenv.load();
     googleApiKey = dotenv.env['GOOGLE_API_KEY'] ?? '';
   }
 
   if (googleApiKey.isEmpty) {
-    throw StateError('GOOGLE_API_KEY is missing from --dart-define and .env.');
+    throw StateError('GOOGLE_API_KEY is missing.');
   }
+
   getIt.registerLazySingleton<FlutterSecureStorage>(
     () => const FlutterSecureStorage(
       // aOptions: AndroidOptions(encryptedSharedPreferences: true),
