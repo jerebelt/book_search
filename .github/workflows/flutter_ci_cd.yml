@@ -35,7 +35,7 @@ jobs:
   release_apk:
     name: Build & Release APK
     needs: build_and_test
-    if : startWith(github.ref, 'refs/tags/v')
+    if : startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
