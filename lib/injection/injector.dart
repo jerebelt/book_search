@@ -16,8 +16,9 @@ import 'package:get_it/get_it.dart';
 
 final GetIt getIt = GetIt.instance;
 
-Future<void> setupDependencies() async {
-  var googleApiKey = const String.fromEnvironment('GOOGLE_API_KEY');
+Future<void> setupDependencies({String? apiKeyOverride}) async {
+  var googleApiKey =
+      apiKeyOverride ?? const String.fromEnvironment('GOOGLE_API_KEY');
 
   if (googleApiKey.isEmpty && !kIsWeb) {
     await dotenv.load();

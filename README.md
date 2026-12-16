@@ -91,8 +91,15 @@ flutter build apk --release
 flutter build ipa --release
 ```
 
-For CI, provide `.env` from your CI secret store before running the build. Do
-not commit the real `.env` file.
+For web, pass the key as a Dart define; a `.env` file is not needed:
+
+```sh
+flutter build web --release --dart-define=GOOGLE_API_KEY=your_google_books_api_key
+```
+
+For CI native builds, provide `.env` from your CI secret store before running
+the build. Web builds should pass `GOOGLE_API_KEY` with `--dart-define`. Do not
+commit the real `.env` file.
 
 ## Project structure
 
