@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CoverImage extends StatelessWidget {
@@ -38,13 +39,26 @@ class _CoverContent extends StatelessWidget {
       return const _CoverPlaceholder();
     }
 
+    if (kIsWeb) {
+      return Image.network(
+        highResImageUrl ?? imageUrl!,
+        fit: BoxFit.cover,
+        webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return const _CoverPlaceholder(isLoading: true);
+        },
+        errorBuilder: (_, __, ___) => const _CoverPlaceholder(),
+      );
+    }
+
     final baseImage = CachedNetworkImage(
       imageUrl: imageUrl!,
       fit: BoxFit.cover,
       memCacheWidth: 400,
       fadeInDuration: Duration.zero,
-      placeholder: (context, url) => const _CoverPlaceholder(isLoading: true),
-      errorWidget: (context, url, error) => const _CoverPlaceholder(),
+      placeholder: (_, __) => const _CoverPlaceholder(isLoading: true),
+      errorWidget: (_, __, ___) => const _CoverPlaceholder(),
     );
 
     if (highResImageUrl == null || highResImageUrl == imageUrl) {
