@@ -48,7 +48,7 @@ class _CoverContent extends StatelessWidget {
           if (loadingProgress == null) return child;
           return const _CoverPlaceholder(isLoading: true);
         },
-        errorBuilder: (_, __, ___) => const _CoverPlaceholder(),
+        errorBuilder: (_, _, _) => const _CoverPlaceholder(),
       );
     }
 
@@ -57,8 +57,8 @@ class _CoverContent extends StatelessWidget {
       fit: BoxFit.cover,
       memCacheWidth: 400,
       fadeInDuration: Duration.zero,
-      placeholder: (_, __) => const _CoverPlaceholder(isLoading: true),
-      errorWidget: (_, __, ___) => const _CoverPlaceholder(),
+      placeholder: (_, _) => const _CoverPlaceholder(isLoading: true),
+      errorWidget: (_, _, _) => const _CoverPlaceholder(),
     );
 
     if (highResImageUrl == null || highResImageUrl == imageUrl) {
