@@ -408,9 +408,9 @@ class _BooksGrid extends StatelessWidget {
         controller: showOnlyFavorites ? null : scrollController,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         itemCount: books.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          childAspectRatio: 0.54,
+        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 200,
+          childAspectRatio: 0.5,
           mainAxisSpacing: 20,
           crossAxisSpacing: 16,
         ),
