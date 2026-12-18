@@ -91,11 +91,19 @@ flutter build apk --release
 flutter build ipa --release
 ```
 
-For web, pass the key as a Dart define; a `.env` file is not needed:
+For local runs, use the Makefile targets to read `.env` automatically:
 
 ```sh
-flutter build web --release --dart-define=GOOGLE_API_KEY=your_google_books_api_key
+make run       # Mobile or desktop target selected by Flutter
+make run-web   # Chrome
+make test
+make build-web
+make apk
+make ipa
 ```
+
+VS Code launch configurations are also available for mobile and Chrome. Both
+read `GOOGLE_API_KEY` from `.env` through `--dart-define-from-file=.env`.
 
 For CI native builds, provide `.env` from your CI secret store before running
 the build. Web builds should pass `GOOGLE_API_KEY` with `--dart-define`. Do not
