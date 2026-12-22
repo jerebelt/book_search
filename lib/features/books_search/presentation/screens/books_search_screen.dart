@@ -1,12 +1,13 @@
 import 'package:book_search/core/domain/entities/book.dart';
 import 'package:book_search/core/presentation/cubit/user_cubit.dart';
 import 'package:book_search/core/presentation/cubit/user_state.dart';
-import 'package:book_search/features/book_detail/presentation/screens/details_screen.dart';
 import 'package:book_search/features/books_search/presentation/bloc/books_view_bloc.dart';
 import 'package:book_search/features/books_search/domain/usecases/search_books.dart';
+import 'package:book_search/features/books_search/presentation/screens/details_screen.dart';
 import 'package:book_search/features/books_search/presentation/widget/book_search_bar.dart';
 import 'package:book_search/features/books_search/presentation/widget/categories.dart';
 import 'package:book_search/features/books_search/presentation/widget/item_card.dart';
+import 'package:book_search/features/books_search/presentation/widget/responsive_book_grid.dart';
 import 'package:book_search/injection/injector.dart';
 import 'package:book_search/util/constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -138,6 +139,7 @@ class _SearchHeader extends StatelessWidget {
             builder: (context, favoriteCount) {
               return FilterChip(
                 selected: showOnlyFavorites,
+                labelPadding: const EdgeInsets.only(left: 4, right: 8),
                 showCheckmark: false,
                 avatar: Icon(
                   showOnlyFavorites
@@ -401,33 +403,28 @@ class _BooksGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return ResponsiveBooksGrid<Book>(
       key: ValueKey(showOnlyFavorites ? 'grid_favs' : 'grid_explore'),
-      padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
-      child: GridView.builder(
-        controller: showOnlyFavorites ? null : scrollController,
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        itemCount: books.length,
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 200,
-          childAspectRatio: 0.5,
-          mainAxisSpacing: 20,
-          crossAxisSpacing: 16,
-        ),
-        itemBuilder: (context, index) {
-          final book = books[index];
-          return ItemCard(
-            key: ValueKey(book.id),
-            book: book,
-            press: () => Navigator.push(
+      items: books,
+      controller: showOnlyFavorites ? null : scrollController,
+      itemBuilder: (context, book, index) {
+        return ItemCard(
+          key: ValueKey(book.id),
+          book: book,
+          press: () async {
+            final booksViewBloc = context.read<BooksViewBloc>();
+            await Navigator.push<void>(
               context,
-              MaterialPageRoute(
-                builder: (context) => DetailsScreen(book: book),
+              MaterialPageRoute<void>(
+                builder: (context) => BlocProvider.value(
+                  value: booksViewBloc,
+                  child: DetailsScreen(book: book),
+                ),
               ),
-            ),
-          );
-        },
-      ),
+            );
+          },
+        );
+      },
     );
   }
 }
