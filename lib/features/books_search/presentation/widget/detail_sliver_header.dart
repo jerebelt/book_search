@@ -1,8 +1,8 @@
 import 'package:book_search/core/presentation/cubit/user_cubit.dart';
 import 'package:book_search/core/presentation/cubit/user_state.dart';
 import 'package:book_search/util/constants.dart';
-import 'package:book_search/features/book_detail/presentation/widgets/book_title_with_image.dart';
 import 'package:book_search/core/domain/entities/book.dart';
+import 'package:book_search/features/books_search/presentation/widget/detail_title_with_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
